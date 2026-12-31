@@ -1,6 +1,8 @@
 {
-  "versionCode": 4,
-  "versionName": "1.3",
-  "apkUrl": "https://ametube02-beep.github.io/exam-committee-app/exam-committee.apk",
-  "notes": "ربط الشيت على حساب المؤسسة، إصلاح خطأ عرض الوقت (كان يظهر 1899)، شريط تحميل بنسبة 0-100%، أرقام وصيغ جمع عربية، نسخة احتياطية أسبوعية، دخول أوفلاين، فحص تحديث داخلي."
+  "versionCode": 5,
+  "versionName": "1.4",
+  "shellVersionCode": 5,
+  "shellVersionName": "1.4",
+  "apkUrl": "https://ametube02-beep.github.io/exam-committee-app/exam-committee-1.4.apk",
+  "notes": "التطبيق بقى بيفتح النسخة الحية من السيرفر — أي تعديل بيوصل لكل الأجهزة من غير تحميل ولا تثبيت. الرسالة دي بتظهر بس لو الهيكل نفسه محتاج تحديث."
 }
