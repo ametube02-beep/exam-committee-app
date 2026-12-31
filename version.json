@@ -1,8 +1,10 @@
 {
-  "versionCode": 5,
-  "versionName": "1.4",
-  "shellVersionCode": 5,
-  "shellVersionName": "1.4",
-  "apkUrl": "https://ametube02-beep.github.io/exam-committee-app/exam-committee-1.4.apk",
-  "notes": "التطبيق بقى بيفتح النسخة الحية من السيرفر — أي تعديل بيوصل لكل الأجهزة من غير تحميل ولا تثبيت. الرسالة دي بتظهر بس لو الهيكل نفسه محتاج تحديث."
+  "versionCode": 6,
+  "versionName": "1.5",
+  "shellVersionCode": 6,
+  "shellVersionName": "1.5",
+  "apkUrl": "https://ametube02-beep.github.io/exam-committee-app/exam-committee-1.5.apk",
+  "apkSize": 16616402,
+  "apkSha256": "dcb9921b5ba4d26c7b89ed488e202b6dd624aa3bb2cf9440130119e0a6226ff1",
+  "notes": "إصلاح تثبيت التحديث: تحميل داخل التطبيق مع التحقق من الحجم والبصمة، وفتح شاشة التثبيت بشكل صحيح، ورسالة واضحة لو حصل خطأ."
 }
