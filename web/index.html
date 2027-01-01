@@ -146,7 +146,7 @@
           <img id="authLogoImg" src="raihanat-logo.png" alt="شعار المؤسسة" draggable="false" class="w-full h-full object-contain rounded-xl pointer-events-none" onerror="this.src='icon-192.png';">
         </div>
         <h2 id="authOrgTitle" class="text-xl font-black text-amber-300 tracking-wide">مختبري مؤسسة ريحانة المدينة</h2>
-        <p id="loginVersionLine" class="text-[10px] text-emerald-100/80 mt-1">الإصدار <span id="loginVersionValue">2.0</span></p>
+        <p id="loginVersionLine" class="text-[10px] text-emerald-100/80 mt-1">الإصدار <span id="loginVersionValue">2.1</span></p>
         <p id="authOrgSubtitle" class="text-xs text-emerald-100 mt-1 opacity-90">عطاء مستمر • متابعة الحركات وساعات العمل بالعنوان العربي وجوجل شيت</p>
       </div>
 
@@ -254,13 +254,17 @@
         </div>
         <h2 id="lockOrgName" class="text-lg font-black text-amber-200">مختبري مؤسسة ريحانة المدينة</h2>
         <div id="lockReasonBadge" class="inline-block bg-black/25 text-white text-xs font-bold px-3 py-1 rounded-full">
-          انتهت الفترة التجريبية (30 يوماً)
+          البرنامج غير مفعّل
         </div>
       </div>
 
       <div class="p-5 space-y-3.5 text-xs">
         <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3 text-amber-950 leading-relaxed text-center font-semibold">
-          جميع بياناتك وسجلاتك محفوظة بأمان ولن تُحذف. أدخل <b>مفتاح التفعيل السنوي</b> لإعادة فتح التطبيق فوراً لمدة سنة كاملة (365 يوماً).
+          جميع بياناتك وسجلاتك محفوظة بأمان ولن تُحذف. افتح <b>أداة التفعيل</b> على الكمبيوتر، اكتب <b>رقم الجهاز</b> اللي تحت، اختار المدة، وهات الكود والصقه هنا.
+        </div>
+
+        <div id="lockNonManagerNote" class="hidden bg-red-50 border border-red-200 rounded-2xl p-3 text-red-900 leading-relaxed text-center font-bold">
+          البرنامج متوقف دلوقتي — تواصل مع الإدارة لتفعيل اشتراكها.
         </div>
 
         <div class="grid grid-cols-2 gap-2 text-center">
@@ -276,8 +280,8 @@
 
         <div class="bg-slate-900 text-white rounded-xl p-3 flex items-center justify-between gap-2">
           <div>
-            <div class="text-[10px] text-slate-400">كود المؤسسة (أرسله للدعم لإصدار المفتاح)</div>
-            <div id="lockOrgCode" dir="ltr" class="font-black text-amber-300 text-sm tracking-wider">RM-000000</div>
+            <div class="text-[10px] text-slate-400">رقم الجهاز (اكتبه في أداة التفعيل)</div>
+            <div id="lockOrgCode" dir="ltr" class="font-black text-amber-300 text-sm tracking-wider">—</div>
           </div>
           <button type="button" id="copyLockOrgCodeBtn" class="min-h-[40px] px-3 py-1.5 rounded-lg bg-amber-400 text-slate-950 font-black text-[11px] hover:bg-amber-300">
             📋 نسخ
@@ -285,12 +289,12 @@
         </div>
 
         <form novalidate id="lockActivationForm" class="space-y-2.5">
-          <label class="block font-bold text-slate-800">مفتاح التفعيل السنوي</label>
-          <input type="text" id="lockActivationKeyInput" dir="ltr" required placeholder="RM-XXXX-XXXX-XXXX-XXXX"
+          <label class="block font-bold text-slate-800">كود التفعيل من الأداة</label>
+          <input type="text" id="lockActivationKeyInput" dir="ltr" required placeholder="XXXX-XXXX-XXXX-XXXX-XXXX"
             class="w-full px-3 py-3 rounded-xl border-2 border-slate-300 focus:border-emerald-600 outline-none text-center font-black tracking-wider text-sm uppercase">
           <button type="submit" id="lockActivateSubmitBtn"
             class="w-full min-h-[48px] py-3 px-4 rounded-xl bg-gradient-to-r from-emerald-700 to-teal-700 text-white font-black text-sm hover:opacity-95 shadow-lg transition">
-            🔑 تفعيل الاشتراك السنوي الآن
+            🔑 تفعيل البرنامج بالكود
           </button>
         </form>
 
@@ -443,34 +447,24 @@
           </div>
         </div>
 
-        <!-- STEP 4: LICENSE (30-DAY TRIAL OR ANNUAL KEY) & REVIEW -->
+        <!-- STEP 4: ACTIVATION (external tool code) & REVIEW -->
         <div data-wiz-step="4" class="wiz-step space-y-3 hidden">
-          <div class="space-y-2">
-            <label class="flex items-start gap-2.5 p-3 rounded-2xl border-2 border-emerald-500 bg-emerald-50/70 cursor-pointer">
-              <input type="radio" name="wizLicenseMode" value="trial" checked class="mt-0.5 accent-emerald-700">
-              <div>
-                <div class="text-xs font-black text-emerald-950">⏳ بدء تجربة مجانية لمدة شهر (30 يوماً)</div>
-                <div class="text-[10px] text-emerald-800">تعمل جميع المزايا كاملة لمدة 30 يوماً، ويمكن التفعيل السنوي لاحقاً.</div>
-              </div>
-            </label>
-            <label class="flex items-start gap-2.5 p-3 rounded-2xl border border-slate-300 bg-white cursor-pointer">
-              <input type="radio" name="wizLicenseMode" value="annual" class="mt-0.5 accent-amber-600">
-              <div>
-                <div class="text-xs font-black text-slate-900">🔑 لدي مفتاح تفعيل سنوي (365 يوماً)</div>
-                <div class="text-[10px] text-slate-600">أدخل المفتاح الصادر لك لتفعيل التطبيق سنة كاملة فوراً.</div>
-              </div>
-            </label>
+          <div class="hidden">
+            <input type="radio" name="wizLicenseMode" value="trial" checked>
+            <input type="radio" name="wizLicenseMode" value="annual">
+            <div id="wizAnnualKeyWrap" class="hidden">
+              <input type="text" id="wizAnnualKeyInput" dir="ltr" value="">
+            </div>
           </div>
 
-          <div id="wizAnnualKeyWrap" class="hidden">
-            <input type="text" id="wizAnnualKeyInput" dir="ltr" placeholder="RM-XXXX-XXXX-XXXX-XXXX"
-              class="w-full px-3 py-2.5 rounded-xl border-2 border-amber-400 bg-amber-50/40 text-center font-black tracking-wider text-sm uppercase outline-none">
+          <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3 text-[11px] text-emerald-950 font-bold leading-relaxed">
+            التفعيل بيتم بكود من <b>أداة التفعيل</b> الخارجية. اكتب <b>رقم الجهاز</b> اللي تحت في الأداة، اختار المدة، وهات الكود — وتقدر تلصقه بعد إنشاء البرنامج من شاشة «التفعيل» في الإعدادات.
           </div>
 
           <div class="bg-slate-900 text-white rounded-2xl p-3 flex items-center justify-between gap-2">
             <div>
-              <div class="text-[10px] text-slate-400">كود المؤسسة</div>
-              <div id="wizOrgCodeDisplay" dir="ltr" class="text-sm font-black text-amber-300 tracking-wider">RM-000000</div>
+              <div class="text-[10px] text-slate-400">رقم الجهاز</div>
+              <div id="wizOrgCodeDisplay" dir="ltr" class="text-sm font-black text-amber-300 tracking-wider">—</div>
             </div>
             <button type="button" id="wizCopyOrgCodeBtn" class="min-h-[38px] px-3 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-bold">
               📋 نسخ
@@ -589,11 +583,52 @@
     </div>
   </div>
 
+  <!-- ACCOUNT ACTIVATION MODAL (manager activates data-entry / supervisor / tester accounts) -->
+  <div id="accountActivationModal" class="fixed inset-0 z-[66] bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto hidden">
+    <div class="bg-white rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border border-emerald-200 my-auto">
+      <div class="bg-emerald-900 text-white px-5 py-4 flex items-center justify-between">
+        <h3 class="font-bold text-sm text-amber-300">🔐 تفعيل الحساب</h3>
+        <button type="button" id="closeAccountActivationBtn" class="min-w-[44px] min-h-[44px] rounded-xl bg-white/10 text-white font-bold">✕</button>
+      </div>
+      <form novalidate id="accountActivationForm" class="p-5 space-y-3 text-xs">
+        <input type="hidden" id="accountActivationTargetUsername">
+        <div class="font-bold text-slate-800 bg-slate-50 border border-slate-200 rounded-xl p-2.5">
+          الحساب: <span id="accountActivationTargetName" class="text-emerald-900"></span>
+        </div>
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">المدة</label>
+          <select id="accountActivationDuration" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white font-bold text-xs outline-none">
+            <option value="30">شهر (30 يوم)</option>
+            <option value="90">3 شهور (90 يوم)</option>
+            <option value="180">6 شهور (180 يوم)</option>
+            <option value="365">سنة (365 يوم)</option>
+            <option value="org">لحد نهاية اشتراك الإدارة</option>
+          </select>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">من تاريخ</label>
+            <input type="date" id="accountActivationStart" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs outline-none">
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">إلى تاريخ</label>
+            <input type="date" id="accountActivationEnd" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs outline-none">
+          </div>
+        </div>
+        <p id="accountActivationHint" class="text-[10px] text-slate-500 font-bold">تاريخ الانتهاء مايعديش انتهاء اشتراك الإدارة.</p>
+        <button type="submit" id="accountActivationSubmitBtn"
+          class="w-full min-h-[48px] rounded-xl bg-emerald-700 text-white font-black text-sm hover:bg-emerald-800 transition">
+          ✅ حفظ التفعيل
+        </button>
+      </form>
+    </div>
+  </div>
+
   <!-- QUICK LICENSE STATUS MODAL (Opened from Header Pill) -->
   <div id="licenseQuickModal" class="fixed inset-0 z-[65] bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto hidden">
     <div class="bg-white rounded-3xl max-w-sm w-full overflow-hidden shadow-2xl border border-amber-200 my-auto">
       <div class="bg-emerald-900 text-white px-5 py-4 flex items-center justify-between">
-        <h3 class="font-bold text-sm text-amber-300">🔐 حالة الترخيص والاشتراك</h3>
+        <h3 class="font-bold text-sm text-amber-300">🔐 حالة تفعيل البرنامج</h3>
         <button type="button" id="closeLicenseQuickModalBtn" class="min-w-[44px] min-h-[44px] rounded-xl bg-white/10 text-white font-bold">✕</button>
       </div>
       <div class="p-4 space-y-3 text-xs">
@@ -1250,7 +1285,7 @@
             <div class="flex items-center gap-2">
               <span class="text-xl">🏢</span>
               <div>
-                <h3 class="font-bold text-sm text-amber-300">هوية المؤسسة والترخيص السنوي</h3>
+                <h3 class="font-bold text-sm text-amber-300">هوية المؤسسة وتفعيل البرنامج</h3>
                 <p class="text-[11px] text-emerald-100">تخصيص اللوجو والاسم، إدارة الفترة التجريبية (30 يوماً)، والتفعيل السنوي</p>
               </div>
             </div>
@@ -1273,7 +1308,7 @@
             <!-- License Status & Progress -->
             <div class="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-3 space-y-2">
               <div class="flex items-center justify-between gap-2 flex-wrap">
-                <span id="settingsLicenseStatusText" class="font-black text-emerald-950">الفترة التجريبية نشطة</span>
+                <span id="settingsLicenseStatusText" class="font-black text-emerald-950">جارٍ التحقق من التفعيل…</span>
                 <span id="settingsLicenseDaysLeft" class="font-black text-amber-700">متبقي 30 يوم</span>
               </div>
               <div class="w-full h-2 rounded-full bg-emerald-200 overflow-hidden">
@@ -1291,7 +1326,7 @@
 
             <!-- Activate Annual Key -->
             <form novalidate id="settingsActivateKeyForm" class="flex gap-2">
-              <input type="text" id="settingsLicenseKeyInput" dir="ltr" required placeholder="مفتاح التفعيل: RM-XXXX-XXXX-XXXX-XXXX"
+              <input type="text" id="settingsLicenseKeyInput" dir="ltr" required placeholder="كود التفعيل من الأداة: XXXX-XXXX-XXXX-XXXX-XXXX"
                 class="flex-1 min-w-0 px-3 py-2.5 rounded-xl border border-slate-300 text-xs font-bold uppercase tracking-wider text-center outline-none focus:border-emerald-600">
               <button type="submit" class="min-h-[44px] px-3.5 rounded-xl bg-emerald-700 text-white font-black text-xs hover:bg-emerald-800 shrink-0">
                 🔑 تفعيل
@@ -1300,7 +1335,7 @@
 
             <!-- Owner Actions -->
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-              <button type="button" id="openKeyIssuerBtn" class="min-h-[44px] px-2.5 py-2 rounded-xl bg-slate-900 text-amber-300 font-bold text-[11px] hover:bg-slate-800">
+              <button type="button" id="openKeyIssuerBtn" class="hidden min-h-[44px] px-2.5 py-2 rounded-xl bg-slate-900 text-amber-300 font-bold text-[11px] hover:bg-slate-800">
                 🎟️ إصدار مفتاح سنوي
               </button>
               <button type="button" id="exportOrgConfigBtn" class="min-h-[44px] px-2.5 py-2 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-900 font-bold text-[11px] hover:bg-indigo-100">
@@ -1661,11 +1696,12 @@
     const KEY_CUSTOM_HOLIDAYS = 'raihanat_custom_holidays';
     const KEY_BRANDING = 'raihanat_org_branding';
     const KEY_LICENSE = 'raihanat_org_license';
+    const KEY_ACTIVATION = 'raihanat_activation_state';
     const KEY_LOCAL_ISSUED_KEYS = 'raihanat_local_issued_keys';
     const KEY_LAST_BACKUP = 'raihanat_last_backup_at';
     const KEY_VERIFIED_SESSION = 'raihanat_verified_session';
-    const APP_VERSION_NAME = '2.0';
-    const APP_VERSION_CODE = 11;
+    const APP_VERSION_NAME = '2.1';
+    const APP_VERSION_CODE = 12;
     const BUILT_IN_SHEET_URL = 'https://script.google.com/macros/s/AKfycbz22vNRG3Xq0uisjCftjeMb2WXqquBYiQ1YXmnmQlEBSfFF4AHLgN3QPA4iRY7ncZJ2Hg/exec';
     const APP_UPDATE_URL = 'https://ametube02-beep.github.io/exam-committee-app/version.json';
     const APP_DOWNLOAD_URL = 'https://ametube02-beep.github.io/exam-committee-app/exam-committee.apk';
@@ -1754,6 +1790,7 @@
     let activeVisit = null;
     let orgBranding = null;
     let orgLicense = null;
+    let activationState = null;
     let localIssuedKeys = [];
     const DEFAULT_ORG_NAME = 'مختبري مؤسسة ريحانة المدينة';
     const DEFAULT_ORG_SHORT = 'مؤسسة ريحانة المدينة';
@@ -1955,9 +1992,22 @@ function onOpen() {
       .addItem("👤 إضافة مستخدم أو تغيير كلمة مروره", "menuSetUserPassword")
       .addItem("🛠️ كود تجهيز جهاز جديد", "menuShowSetupCode")
       .addSeparator()
-      .addItem("🎟️ إصدار مفتاح تفعيل سنوي (365 يوم)", "menuIssueAnnualKey")
-      .addItem("🎟️ إصدار مفتاح 6 أشهر (180 يوم)", "menuIssueHalfYearKey")
+      .addItem("🔐 حالة التفعيل ورقم الجهاز", "menuShowActivationInfo")
       .addToUi();
+  } catch (e) {}
+}
+
+function menuShowActivationInfo() {
+  try {
+    const { settings } = getOrCreateSheets();
+    const act = readActivationGS(settings);
+    const ui = SpreadsheetApp.getUi();
+    const lines = [];
+    lines.push("رقم الجهاز (تدخله في أداة التفعيل): " + (act.deviceId || "—"));
+    lines.push("الحالة: " + (act.active ? "مفعّل" : "غير مفعّل / منتهي"));
+    if (act.permanent) lines.push("المدة: دائم");
+    else if (act.expiry) lines.push("ينتهي في: " + arDateGS(act.expiry) + (act.daysLeft !== null ? " (متبقي " + act.daysLeft + " يوم)" : ""));
+    ui.alert("🔐 حالة التفعيل", lines.join("\\n"), ui.ButtonSet.OK);
   } catch (e) {}
 }
 
@@ -2161,6 +2211,10 @@ function getOrCreateSheets() {
     if (testers.getLastColumn() < 10) {
       testers.getRange(1, 10).setValue("governorate").setBackground("#047857").setFontColor("#FFFFFF").setFontWeight("bold");
     }
+    if (testers.getLastColumn() < 12) {
+      testers.getRange(1, 11).setValue("activatedAt").setBackground("#047857").setFontColor("#FFFFFF").setFontWeight("bold");
+      testers.getRange(1, 12).setValue("expiresAt").setBackground("#047857").setFontColor("#FFFFFF").setFontWeight("bold");
+    }
   }
 
   let holidays = ss.getSheetByName(HOLIDAYS_SHEET);
@@ -2336,7 +2390,9 @@ function readAccounts(testersSheet) {
       createdAt: String(tRows[i][6] || ""),
       role: role,
       permissions: parsePermsSafe(tRows[i][8], role),
-      governorate: String(tRows[i][9] || DEFAULT_GOVERNORATE).trim() || DEFAULT_GOVERNORATE
+      governorate: String(tRows[i][9] || DEFAULT_GOVERNORATE).trim() || DEFAULT_GOVERNORATE,
+      activatedAt: String(tRows[i][10] || "").trim(),
+      expiresAt: String(tRows[i][11] || "").trim()
     });
   }
   return list;
@@ -2400,7 +2456,13 @@ function verifyActor(testersSheet, body, requiredScope, targetUsername) {
       return { allowed: false, error: "غير مصرح: الحساب غير موجود أو غير مفعّل في شيت الإدارة" };
     }
   }
-  const ok = { allowed: true, actor: found, accounts: accounts };
+  let activationSettings = null;
+  try { activationSettings = getOrCreateSheets().settings; } catch (e) {}
+  const gate = activationSettings ? activationGateGS(activationSettings, accounts, found) : { ok: true, activation: null };
+  if (!gate.ok && found.role !== "manager") {
+    return { allowed: false, error: gate.error, errorCode: gate.errorCode, activation: gate.activation };
+  }
+  const ok = { allowed: true, actor: found, accounts: accounts, activation: gate.activation };
   if (found.role === "manager") return ok;
   const isStaff = found.role === "data_entry" || found.role === "supervisor";
   const perms = found.permissions || {};
@@ -2452,7 +2514,9 @@ function stripAccountSecret(acc) {
     createdAt: acc.createdAt,
     role: acc.role,
     permissions: acc.permissions,
-    governorate: acc.governorate || DEFAULT_GOVERNORATE
+    governorate: acc.governorate || DEFAULT_GOVERNORATE,
+    activatedAt: acc.activatedAt || "",
+    expiresAt: acc.expiresAt || ""
   };
 }
 
@@ -2477,6 +2541,8 @@ function upsertAccountRow(testersSheet, ss, t) {
   }
   const existingPassHash = foundRow > 0 ? String(rows[foundRow - 1][1] || "") : "";
   const existingGov = foundRow > 0 ? String(rows[foundRow - 1][9] || "").trim() : "";
+  const existingActivated = foundRow > 0 ? String(rows[foundRow - 1][10] || "").trim() : "";
+  const existingExpires = foundRow > 0 ? String(rows[foundRow - 1][11] || "").trim() : "";
   const finalPassHash = t.passwordHash ? String(t.passwordHash) : existingPassHash;
   const finalGov = String(t.governorate || existingGov || DEFAULT_GOVERNORATE).trim() || DEFAULT_GOVERNORATE;
   const role = String(t.role || "tester");
@@ -2491,7 +2557,9 @@ function upsertAccountRow(testersSheet, ss, t) {
     t.createdAt || new Date().toISOString(),
     role,
     permsJson,
-    finalGov
+    finalGov,
+    String(t.activatedAt || existingActivated || "").trim(),
+    String(t.expiresAt || existingExpires || "").trim()
   ];
   if (foundRow > 0) {
     testersSheet.getRange(foundRow, 1, 1, rowValues.length).setValues([rowValues]);
@@ -2652,6 +2720,160 @@ function readHolidays(holidaysSheet) {
   return list;
 }
 
+var ACTIVATION_PROGRAM = 1; // 1 = برنامج المختبري / حركات لجان الاختبار
+
+function getDeviceSeedGS(settingsSheet) {
+  const cfg = readOrgConfigGS(settingsSheet);
+  let seed = String(cfg.map.deviceSeed || "").trim();
+  if (!seed) {
+    seed = Utilities.getUuid().replace(/-/g, "").toUpperCase();
+    saveOrgConfigGS(settingsSheet, { deviceSeed: seed });
+  }
+  return seed;
+}
+
+function getDeviceIdGS(settingsSheet) {
+  try {
+    return Activation.deviceIdFromSeed(getDeviceSeedGS(settingsSheet));
+  } catch (e) {
+    return "";
+  }
+}
+
+function migrateLegacyLicenseGS(settingsSheet) {
+  const cfg = readOrgConfigGS(settingsSheet);
+  if (String(cfg.map.activationCode || "").trim() || String(cfg.map.activationExpiry || "").trim()) return;
+  const legacyExp = (cfg.license && cfg.license.expiresAt) ? new Date(cfg.license.expiresAt) : null;
+  if (legacyExp && !isNaN(legacyExp.getTime()) && legacyExp.getTime() > Date.now()) {
+    saveOrgConfigGS(settingsSheet, {
+      activationPlan: String((cfg.license && cfg.license.status) || "annual"),
+      activationExpiry: legacyExp.toISOString(),
+      activationActivatedAt: String((cfg.license && cfg.license.activatedAt) || new Date().toISOString()),
+      activationPermanent: "FALSE",
+      activationSource: "legacy-license"
+    });
+  }
+}
+
+function readActivationGS(settingsSheet) {
+  migrateLegacyLicenseGS(settingsSheet);
+  const cfg = readOrgConfigGS(settingsSheet);
+  const deviceId = getDeviceIdGS(settingsSheet);
+  const code = String(cfg.map.activationCode || "").trim();
+  const plan = String(cfg.map.activationPlan || "").trim();
+  let permanent = String(cfg.map.activationPermanent || "").toUpperCase() === "TRUE";
+  let expiry = String(cfg.map.activationExpiry || "").trim();
+  const activatedAt = String(cfg.map.activationActivatedAt || "").trim();
+  const source = String(cfg.map.activationSource || "").trim();
+  let active = false;
+  let daysLeft = null;
+  if (code && deviceId) {
+    const v = Activation.verify(code, { program: ACTIVATION_PROGRAM, device: deviceId, now: new Date() });
+    if (v.valid) {
+      active = true;
+      if (v.permanent) {
+        permanent = true;
+        expiry = "";
+        daysLeft = null;
+      } else {
+        permanent = false;
+        expiry = v.expiry.toISOString();
+        daysLeft = v.daysLeft;
+      }
+    }
+  } else if (expiry) {
+    const expMs = new Date(expiry).getTime();
+    if (!isNaN(expMs) && expMs > Date.now()) {
+      active = true;
+      daysLeft = Math.ceil((expMs - Date.now()) / 86400000);
+    }
+  }
+  return {
+    deviceId: deviceId,
+    active: active,
+    permanent: permanent,
+    expiry: expiry,
+    daysLeft: daysLeft,
+    plan: plan,
+    activatedAt: activatedAt,
+    source: source
+  };
+}
+
+function activationPublicViewGS(act) {
+  return {
+    deviceId: act.deviceId,
+    active: act.active,
+    permanent: act.permanent,
+    expiry: act.expiry,
+    daysLeft: act.daysLeft,
+    plan: act.plan,
+    program: ACTIVATION_PROGRAM
+  };
+}
+
+function arDateGS(iso) {
+  if (!iso) return "";
+  try {
+    return Utilities.formatDate(new Date(iso), Session.getScriptTimeZone(), "yyyy-MM-dd");
+  } catch (e) {
+    return String(iso).slice(0, 10);
+  }
+}
+
+function activationGateGS(settingsSheet, accounts, acc) {
+  const act = readActivationGS(settingsSheet);
+  const managerRow = (accounts || []).find(function (a) { return a.role === "manager"; });
+  if (!act.active) {
+    return {
+      ok: false,
+      errorCode: "ORG_INACTIVE",
+      error: "انتهى اشتراك الإدارة — البرنامج متوقف لحد ما حساب الإدارة يتفعّل من جديد.",
+      activation: act
+    };
+  }
+  if (managerRow && !managerRow.active) {
+    return {
+      ok: false,
+      errorCode: "ORG_INACTIVE",
+      error: "حساب الإدارة موقوف — كل الحسابات متوقفة لحد ما الإدارة ترجع تتفعّل.",
+      activation: act
+    };
+  }
+  if (acc && acc.role !== "manager") {
+    if (acc.activatedAt) {
+      const startMs = new Date(acc.activatedAt).getTime();
+      if (!isNaN(startMs) && startMs > Date.now()) {
+        return {
+          ok: false,
+          errorCode: "ACCOUNT_NOT_STARTED",
+          error: "حسابك لسه ما اشتغلش — هيبدأ في " + arDateGS(acc.activatedAt),
+          activation: act
+        };
+      }
+    }
+    if (acc.expiresAt) {
+      const endMs = new Date(acc.expiresAt).getTime();
+      if (!isNaN(endMs) && endMs < Date.now()) {
+        return {
+          ok: false,
+          errorCode: "ACCOUNT_EXPIRED",
+          error: "حسابك موقوف — انتهى اشتراك الحساب في " + arDateGS(acc.expiresAt),
+          activation: act
+        };
+      }
+    } else if (!acc.activatedAt) {
+      return {
+        ok: false,
+        errorCode: "ACCOUNT_NOT_ACTIVATED",
+        error: "حسابك مستني تفعيل من الإدارة — تواصل مع مدير النظام.",
+        activation: act
+      };
+    }
+  }
+  return { ok: true, activation: act };
+}
+
 function doGet() {
   return jsonOut({ ok: true, message: "خادم ربط تطبيق مختبري ريحانة المدينة يعمل بنجاح" });
 }
@@ -2684,6 +2906,7 @@ function doPost(e) {
         ownerEmail,
         branding: cfg.branding,
         license: cfg.license,
+        activation: activationPublicViewGS(readActivationGS(settings)),
         message: "تم الربط بشيت جوجل بنجاح"
       });
     }
@@ -2703,7 +2926,7 @@ function doPost(e) {
       const existing = readOrgConfigGS(settings);
       const nowIso = new Date().toISOString();
       const trialStart = (existing.license && existing.license.trialStartedAt) || lic.trialStartedAt || nowIso;
-      const defaultExp = new Date(new Date(trialStart).getTime() + 30 * 86400000).toISOString();
+      const defaultExp = "";
       const patch = {
         orgName: String(b.orgName || "").slice(0, 120),
         shortName: String(b.shortName || "").slice(0, 80),
@@ -2712,7 +2935,7 @@ function doPost(e) {
         orgCode: (existing.license && existing.license.orgCode) || String(lic.orgCode || "").toUpperCase(),
         trialStartedAt: trialStart,
         expiresAt: (existing.license && existing.license.expiresAt) || lic.expiresAt || defaultExp,
-        status: (existing.license && existing.license.status) || (lic.status === "annual" ? "annual" : "trial"),
+        status: (existing.license && existing.license.status) || (lic.status === "annual" ? "annual" : ""),
         updatedAt: nowIso
       };
       saveOrgConfigGS(settings, patch);
@@ -2742,70 +2965,97 @@ function doPost(e) {
       return jsonOut({ ok: true, sheetUrl: ss.getUrl(), ownerEmail, branding: updated.branding });
     }
 
-    if (action === "issue_license_key") {
-      const auth = verifyActor(testers, body, "manager_only");
-      if (!auth.allowed) return jsonOut({ ok: false, error: auth.error });
-      const issued = issueLicenseKeyGS(keys, body.orgCode || "ANY", body.durationDays || 365);
+    if (action === "get_activation") {
+      const act = readActivationGS(settings);
+      const accountsAll = readAccounts(testers);
+      const managerRow = accountsAll.find(a => a.role === "manager");
       return jsonOut({
         ok: true,
-        issued,
-        keys: readIssuedKeysSummaryGS(keys),
+        activation: activationPublicViewGS(act),
+        hasManager: !!managerRow,
+        managerActive: managerRow ? managerRow.active : false,
         ownerEmail
       });
     }
 
-    if (action === "list_license_keys") {
+    if (action === "activate_license") {
+      const codeRaw = String(body.code || body.licenseKey || "").trim();
+      const deviceId = getDeviceIdGS(settings);
+      if (!codeRaw) return jsonOut({ ok: false, error: "اكتب كود التفعيل اللي طالع من أداة التفعيل." });
       const auth = verifyActor(testers, body, "manager_only");
-      if (!auth.allowed) return jsonOut({ ok: false, error: auth.error });
-      return jsonOut({ ok: true, keys: readIssuedKeysSummaryGS(keys), ownerEmail });
+      if (!auth.allowed) {
+        const cfgSetup = readOrgConfigGS(settings);
+        const expectedSetup = String((cfgSetup.map && cfgSetup.map.setupCode) || "").trim().toUpperCase();
+        const givenSetup = String(body.setupCode || "").trim().toUpperCase();
+        const accountsNow = readAccounts(testers);
+        const hasManager = accountsNow.some(a => a.role === "manager");
+        const setupOk = !!(expectedSetup && givenSetup && givenSetup === expectedSetup);
+        if (!setupOk && hasManager) return jsonOut({ ok: false, error: auth.error });
+      }
+      const v = Activation.verify(codeRaw, { program: ACTIVATION_PROGRAM, device: deviceId, now: new Date() });
+      if (!v.valid) {
+        return jsonOut({
+          ok: false,
+          error: "الكود مرفوض: " + (Activation.REASON[v.reason] || "الكود غير صالح"),
+          reason: v.reason,
+          deviceId: deviceId
+        });
+      }
+      const nowIso = new Date().toISOString();
+      const patch = {
+        activationCode: codeRaw.toUpperCase().replace(/[^A-Z0-9]/g, ""),
+        activationPlan: v.permanent ? "permanent" : (v.daysLeft > 200 ? "annual" : "monthly"),
+        activationPermanent: v.permanent ? "TRUE" : "FALSE",
+        activationExpiry: v.permanent ? "" : v.expiry.toISOString(),
+        activationActivatedAt: nowIso,
+        activationSource: "code",
+        status: v.permanent ? "annual" : (v.daysLeft > 200 ? "annual" : "trial"),
+        expiresAt: v.permanent ? "" : v.expiry.toISOString(),
+        updatedAt: nowIso
+      };
+      saveOrgConfigGS(settings, patch);
+      const act = readActivationGS(settings);
+      return jsonOut({
+        ok: true,
+        activation: activationPublicViewGS(act),
+        permanent: v.permanent,
+        expiry: v.permanent ? "" : v.expiry.toISOString(),
+        daysLeft: v.permanent ? null : v.daysLeft,
+        ownerEmail
+      });
     }
 
-    if (action === "activate_license") {
-      const rawKey = String(body.licenseKey || "").trim().toUpperCase().replace(/[^A-Z0-9-]/g, "");
-      if (!rawKey || rawKey.length < 10) {
-        return jsonOut({ ok: false, error: "صيغة مفتاح التفعيل غير صحيحة" });
+    if (action === "set_account_activation") {
+      const auth = verifyActor(testers, body, "manager_only");
+      if (!auth.allowed) return jsonOut({ ok: false, error: auth.error });
+      const targetUser = String(body.username || "").trim().toLowerCase();
+      if (!targetUser) return jsonOut({ ok: false, error: "اسم المستخدم مطلوب" });
+      const act = readActivationGS(settings);
+      let activatedAt = String(body.activatedAt || "").trim();
+      let expiresAt = String(body.expiresAt || "").trim();
+      if (activatedAt) {
+        const a = new Date(activatedAt);
+        if (isNaN(a.getTime())) return jsonOut({ ok: false, error: "تاريخ البداية غير صحيح" });
+        activatedAt = a.toISOString();
       }
-      const keyHash = sha256HexGS("rm_lic::" + rawKey);
-      const cfg = readOrgConfigGS(settings);
-      const curOrg = ((cfg.license && cfg.license.orgCode) || String(body.orgCode || "")).trim().toUpperCase();
-      const rows = keys.getDataRange().getValues();
-      let matchedRow = -1;
-      let durationDays = 365;
+      if (expiresAt) {
+        const e = new Date(expiresAt);
+        if (isNaN(e.getTime())) return jsonOut({ ok: false, error: "تاريخ الانتهاء غير صحيح" });
+        expiresAt = e.toISOString();
+      }
+      if (!act.permanent && act.expiry && expiresAt && new Date(expiresAt).getTime() > new Date(act.expiry).getTime()) {
+        return jsonOut({ ok: false, error: "تاريخ انتهاء الحساب لا يمكن أن يتعدى انتهاء اشتراك الإدارة (" + arDateGS(act.expiry) + ")" });
+      }
+      const rows = testers.getDataRange().getValues();
+      let found = -1;
       for (let i = 1; i < rows.length; i++) {
-        if (String(rows[i][0] || "") === keyHash) {
-          const kOrg = String(rows[i][2] || "ANY").trim().toUpperCase();
-          const kStatus = String(rows[i][4] || "UNUSED").trim().toUpperCase();
-          if (kStatus !== "UNUSED") {
-            return jsonOut({ ok: false, error: "تم استخدام هذا المفتاح مسبقاً" });
-          }
-          if (kOrg !== "ANY" && curOrg && kOrg !== curOrg) {
-            return jsonOut({ ok: false, error: "هذا المفتاح مخصص لمؤسسة أخرى" });
-          }
-          matchedRow = i + 1;
-          durationDays = Math.max(1, parseInt(rows[i][3], 10) || 365);
-          break;
-        }
+        if (String(rows[i][0]).trim().toLowerCase() === targetUser) { found = i + 1; break; }
       }
-      if (matchedRow < 0) {
-        return jsonOut({ ok: false, error: "مفتاح التفعيل غير صحيح أو غير مسجل" });
-      }
-      const now = new Date();
-      const curExpMs = (cfg.license && cfg.license.expiresAt) ? new Date(cfg.license.expiresAt).getTime() : 0;
-      const baseMs = Math.max(now.getTime(), isFinite(curExpMs) ? curExpMs : 0);
-      const newExpIso = new Date(baseMs + durationDays * 86400000).toISOString();
-      keys.getRange(matchedRow, 5).setValue("USED");
-      keys.getRange(matchedRow, 7).setValue(now.toISOString());
-      saveOrgConfigGS(settings, {
-        status: durationDays >= 180 ? "annual" : "trial",
-        orgCode: curOrg || String(body.orgCode || "").toUpperCase(),
-        trialStartedAt: (cfg.license && cfg.license.trialStartedAt) || now.toISOString(),
-        expiresAt: newExpIso,
-        activatedAt: now.toISOString(),
-        keyHint: rawKey.slice(-4),
-        updatedAt: now.toISOString()
-      });
-      const updated = readOrgConfigGS(settings);
-      return jsonOut({ ok: true, durationDays, license: updated.license, branding: updated.branding, ownerEmail });
+      if (found < 0) return jsonOut({ ok: false, error: "المستخدم غير موجود في الشيت" });
+      testers.getRange(found, 11).setValue(activatedAt);
+      testers.getRange(found, 12).setValue(expiresAt);
+      SpreadsheetApp.flush();
+      return jsonOut({ ok: true, username: targetUser, activatedAt: activatedAt, expiresAt: expiresAt, ownerEmail });
     }
 
     if (action === "upsert_tester") {
@@ -2977,6 +3227,17 @@ function doPost(e) {
         return jsonOut({ ok: false, errorCode: "WRONG_ROLE", error: "هذا الحساب غير مخصص للدور المحدد في شاشة الدخول" });
       }
 
+      const loginGate = activationGateGS(settings, accounts, acc);
+      if (!loginGate.ok && acc.role !== "manager") {
+        return jsonOut({
+          ok: false,
+          errorCode: loginGate.errorCode,
+          error: loginGate.error,
+          activation: activationPublicViewGS(loginGate.activation),
+          ownerEmail
+        });
+      }
+
       const safeAccount = {
         username: acc.username,
         fullName: acc.fullName,
@@ -2985,7 +3246,9 @@ function doPost(e) {
         active: true,
         role: acc.role,
         permissions: acc.permissions,
-        governorate: acc.governorate
+        governorate: acc.governorate,
+        activatedAt: acc.activatedAt || "",
+        expiresAt: acc.expiresAt || ""
       };
 
       const loginGov = actorGovScope(acc);
@@ -3011,6 +3274,7 @@ function doPost(e) {
         holidays: readHolidays(holidays),
         branding: cfgLogin.branding,
         license: cfgLogin.license,
+        activation: activationPublicViewGS(loginGate.activation),
         sheetUrl: ss.getUrl(),
         ownerEmail
       });
@@ -3090,6 +3354,7 @@ function doPost(e) {
         holidays: readHolidays(holidays),
         branding: cfgFetch.branding,
         license: cfgFetch.license,
+        activation: activationPublicViewGS(readActivationGS(settings)),
         sheetUrl: ss.getUrl(),
         ownerEmail
       });
@@ -3160,7 +3425,178 @@ function formatCellDate(val) {
 
 function jsonOut(obj) {
   return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
-}`;
+}
+
+/* ===== external activation tool verifier (verify.js) ===== */
+/* ============================================================
+   أداة التفعيل - كود التحقق الجاهز
+   Activation verification (offline) - تطوير أ/احمد ياسر فرحات 01100282103
+   يعمل في المتصفح، Node، و Google Apps Script (V8). بدون أي مكتبات.
+   ============================================================ */
+var Activation = (function () {
+  var ALPHABET = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
+  var KEY_HEX = "fbc2485bd7c75e34be91617ac82ac5a868a6d59e2985128cfb73e225663689d8";
+  var PAYLOAD_LEN = 14, SIG_LEN = 10, CODE_LEN = 24;
+  var PROGRAMS = { testers: 1, center: 2, timetable: 3, rehana: 4, mohader: 5, review: 6, social: 7, master: 0 };
+
+  function hexToBytes(h) { var b = []; for (var i = 0; i < h.length; i += 2) b.push(parseInt(h.substr(i, 2), 16)); return b; }
+
+  var K = [0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+    0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+    0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+    0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+    0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+    0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+    0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+    0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+
+  function rrot(x, n) { return (x >>> n) | (x << (32 - n)); }
+
+  function sha256(bytes) {
+    var H = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+    var l = bytes.length, withOne = l + 1, padLen = ((withOne + 8 + 63) >> 6) << 6;
+    var m = new Array(padLen); for (var i = 0; i < padLen; i++) m[i] = 0;
+    for (i = 0; i < l; i++) m[i] = bytes[i] & 255;
+    m[l] = 0x80;
+    var bits = l * 8;
+    m[padLen - 4] = (bits >>> 24) & 255; m[padLen - 3] = (bits >>> 16) & 255;
+    m[padLen - 2] = (bits >>> 8) & 255; m[padLen - 1] = bits & 255;
+    var w = new Array(64);
+    for (var off = 0; off < padLen; off += 64) {
+      for (i = 0; i < 16; i++) w[i] = (m[off + i * 4] << 24) | (m[off + i * 4 + 1] << 16) | (m[off + i * 4 + 2] << 8) | m[off + i * 4 + 3];
+      for (i = 16; i < 64; i++) {
+        var s0 = rrot(w[i - 15], 7) ^ rrot(w[i - 15], 18) ^ (w[i - 15] >>> 3);
+        var s1 = rrot(w[i - 2], 17) ^ rrot(w[i - 2], 19) ^ (w[i - 2] >>> 10);
+        w[i] = (w[i - 16] + s0 + w[i - 7] + s1) | 0;
+      }
+      var a = H[0], b = H[1], c = H[2], d = H[3], e = H[4], f = H[5], g = H[6], h = H[7];
+      for (i = 0; i < 64; i++) {
+        var S1 = rrot(e, 6) ^ rrot(e, 11) ^ rrot(e, 25);
+        var ch = (e & f) ^ (~e & g);
+        var t1 = (h + S1 + ch + K[i] + w[i]) | 0;
+        var S0 = rrot(a, 2) ^ rrot(a, 13) ^ rrot(a, 22);
+        var maj = (a & b) ^ (a & c) ^ (b & c);
+        var t2 = (S0 + maj) | 0;
+        h = g; g = f; f = e; e = (d + t1) | 0; d = c; c = b; b = a; a = (t1 + t2) | 0;
+      }
+      H[0] = (H[0] + a) | 0; H[1] = (H[1] + b) | 0; H[2] = (H[2] + c) | 0; H[3] = (H[3] + d) | 0;
+      H[4] = (H[4] + e) | 0; H[5] = (H[5] + f) | 0; H[6] = (H[6] + g) | 0; H[7] = (H[7] + h) | 0;
+    }
+    var out = [];
+    for (i = 0; i < 8; i++) { out.push((H[i] >>> 24) & 255, (H[i] >>> 16) & 255, (H[i] >>> 8) & 255, H[i] & 255); }
+    return out;
+  }
+
+  function hmacSha256(key, msg) {
+    if (key.length > 64) key = sha256(key);
+    var k = key.slice(); while (k.length < 64) k.push(0);
+    var ip = [], op = [];
+    for (var i = 0; i < 64; i++) { ip.push(k[i] ^ 0x36); op.push(k[i] ^ 0x5c); }
+    return sha256(op.concat(sha256(ip.concat(msg))));
+  }
+
+  function strBytes(s) {
+    var out = [];
+    for (var i = 0; i < s.length; i++) {
+      var c = s.charCodeAt(i);
+      if (c < 128) out.push(c);
+      else if (c < 2048) out.push(0xc0 | (c >> 6), 0x80 | (c & 63));
+      else out.push(0xe0 | (c >> 12), 0x80 | ((c >> 6) & 63), 0x80 | (c & 63));
+    }
+    return out;
+  }
+
+  function normalize(s) {
+    var up = String(s == null ? "" : s).toUpperCase().replace(/^\\s+|\\s+$/g, ""), out = "";
+    for (var i = 0; i < up.length; i++) {
+      var r = up.charAt(i);
+      if (r === "O") r = "0"; else if (r === "I" || r === "L") r = "1"; else if (r === "U") r = "V";
+      if (ALPHABET.indexOf(r) >= 0) out += r;
+    }
+    return out;
+  }
+
+  function bitsOf(v, n) { var s = ""; for (var i = n - 1; i >= 0; i--) s += ((v >> i) & 1) ? "1" : "0"; return s; }
+
+  function bitsToChars(bits) {
+    var s = "";
+    for (var i = 0; i < bits.length; i += 5) {
+      var v = 0;
+      for (var j = 0; j < 5; j++) v = (v << 1) | (bits.charAt(i + j) === "1" ? 1 : 0);
+      s += ALPHABET.charAt(v);
+    }
+    return s;
+  }
+
+  function deviceHash(device) {
+    var h = sha256(strBytes("ACT1|DEV|" + normalize(device)));
+    var v = 0;
+    for (var i = 0; i < 5; i++) v = v * 256 + h[i];
+    return v;
+  }
+
+  function sign(payload) {
+    var mac = hmacSha256(hexToBytes(KEY_HEX), strBytes("ACT1|SIG|" + payload));
+    var bits = "";
+    for (var i = 0; i < 7; i++) bits += bitsOf(mac[i], 8);
+    return bitsToChars(bits.substring(0, 50));
+  }
+
+  function deviceIdFromSeed(seed) {
+    var h = sha256(strBytes("ACT1|ID|" + String(seed)));
+    var bits = "";
+    for (var i = 0; i < 5; i++) bits += bitsOf(h[i], 8);
+    var s = bitsToChars(bits.substring(0, 40));
+    return s.substring(0, 4) + "-" + s.substring(4, 8);
+  }
+
+  var EPOCH = Date.UTC(2020, 0, 1);
+  function daysFromEpoch(d) {
+    var u = Date.UTC(d.getFullYear(), d.getMonth(), d.getDate());
+    return Math.floor((u - EPOCH) / 86400000);
+  }
+
+  var REASON = {
+    ok: "الكود سليم",
+    format: "الكود مش مظبوط - اتأكد إنه متنسخ كامل",
+    signature: "الكود باطل - فيه حرف متغيّر أو مش من عندنا",
+    program: "الكود ده لبرنامج تاني",
+    device: "الكود مش للجهاز ده",
+    expired: "الكود منتهي"
+  };
+
+  function verify(code, opts) {
+    opts = opts || {};
+    var prog = opts.program == null ? 0 : (typeof opts.program === "number" ? opts.program : PROGRAMS[opts.program]);
+    if (prog === undefined) return { valid: false, reason: "program", message: REASON.program };
+    var now = opts.now || new Date();
+    var c = normalize(code);
+    if (c.length !== CODE_LEN) return { valid: false, reason: "format", message: REASON.format };
+    var payload = c.substring(0, PAYLOAD_LEN), sig = c.substring(PAYLOAD_LEN);
+    var expect = sign(payload);
+    var diff = 0;
+    for (var i = 0; i < SIG_LEN; i++) diff |= expect.charCodeAt(i) ^ sig.charCodeAt(i);
+    if (diff !== 0) return { valid: false, reason: "signature", message: REASON.signature };
+
+    var bits = "";
+    for (i = 0; i < payload.length; i++) bits += bitsOf(ALPHABET.indexOf(payload.charAt(i)), 5);
+    var p = 0; for (i = 0; i < 5; i++) p = (p << 1) | (bits.charAt(i) === "1" ? 1 : 0);
+    var dv = 0; for (i = 5; i < 45; i++) dv = dv * 2 + (bits.charAt(i) === "1" ? 1 : 0);
+    var dd = 0; for (i = 45; i < 70; i++) dd = (dd << 1) | (bits.charAt(i) === "1" ? 1 : 0);
+
+    if (p !== 0 && prog !== 0 && p !== prog) return { valid: false, reason: "program", message: REASON.program };
+    if (!opts.device || deviceHash(opts.device) !== dv) return { valid: false, reason: "device", message: REASON.device };
+    if (dd === 0) return { valid: true, reason: "ok", message: REASON.ok, program: p, permanent: true };
+    var exp = new Date(EPOCH + dd * 86400000);
+    var daysLeft = dd - daysFromEpoch(now);
+    if (daysLeft < 0) return { valid: false, reason: "expired", message: REASON.expired, expiry: exp, daysLeft: daysLeft };
+    return { valid: true, reason: "ok", message: REASON.ok, program: p, permanent: false, expiry: exp, daysLeft: daysLeft };
+  }
+
+  return { verify: verify, deviceIdFromSeed: deviceIdFromSeed, PROGRAMS: PROGRAMS, REASON: REASON };
+})();
+if (typeof module !== "undefined" && module.exports) module.exports = Activation;
+`;
 
     // =========================================================================
     // INITIALIZATION
@@ -3482,6 +3918,7 @@ function jsonOut(obj) {
       setupAuthUI();
       setupEventListeners();
       fillGovernorateSelects();
+      fetchActivationState().then(() => { renderLicenseUI(); enforceLicenseLock(); }).catch(() => {});
       const govFilterEl = document.getElementById('managerGovFilter');
       if (govFilterEl) {
         govFilterEl.addEventListener('change', (e) => {
@@ -3639,28 +4076,75 @@ function jsonOut(obj) {
       setTxt('footerOrgLine', `${name} • متابعة الحركات باللوكيشن وجوجل شيت`);
     }
 
+    function getActivation() {
+      return activationState || { deviceId: '', active: false, permanent: false, expiry: '', daysLeft: null, plan: '', program: 1 };
+    }
+
+    function cacheActivation(a) {
+      try { localStorage.setItem(KEY_ACTIVATION, JSON.stringify(a || {})); } catch (e) {}
+    }
+
+    function getCachedActivation() {
+      try {
+        const raw = localStorage.getItem(KEY_ACTIVATION);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return null;
+    }
+
+    function applyActivation(a) {
+      if (a && typeof a === 'object') {
+        activationState = {
+          deviceId: a.deviceId || '',
+          active: !!a.active,
+          permanent: !!a.permanent,
+          expiry: a.expiry || '',
+          daysLeft: (a.daysLeft === null || a.daysLeft === undefined) ? null : Number(a.daysLeft),
+          plan: a.plan || '',
+          program: a.program
+        };
+        cacheActivation(activationState);
+      }
+      return getActivation();
+    }
+
+    async function fetchActivationState() {
+      if (!getSheetUrl()) {
+        const c = getCachedActivation();
+        if (c) applyActivation(c);
+        return getActivation();
+      }
+      try {
+        const res = await callSheetApi({ action: 'get_activation' });
+        if (res && res.ok && res.activation) applyActivation(res.activation);
+        else {
+          const c = getCachedActivation();
+          if (c) applyActivation(c);
+        }
+      } catch (e) {
+        const c = getCachedActivation();
+        if (c) applyActivation(c);
+      }
+      return getActivation();
+    }
+
     function getLicenseStatus() {
-      if (!orgLicense) orgLicense = getDefaultLicense();
-      const nowMs = Date.now();
-      const lastMs = orgLicense.lastSeenAt ? new Date(orgLicense.lastSeenAt).getTime() : 0;
-      const effectiveNowMs = Math.max(nowMs, isFinite(lastMs) ? lastMs : 0);
-      const startMs = orgLicense.trialStartedAt ? new Date(orgLicense.trialStartedAt).getTime() : effectiveNowMs;
-      const expMs = orgLicense.expiresAt ? new Date(orgLicense.expiresAt).getTime() : (startMs + TRIAL_DAYS * 86400000);
-      const msLeft = expMs - effectiveNowMs;
-      const daysLeft = Math.max(0, Math.ceil(msLeft / 86400000));
-      const totalSpanDays = Math.max(1, Math.round((expMs - startMs) / 86400000));
-      const expired = msLeft <= 0;
-      const mode = expired ? 'expired' : (orgLicense.status === 'annual' ? 'annual' : 'trial');
-      const pct = expired ? 0 : Math.min(100, Math.max(4, Math.round((daysLeft / Math.max(totalSpanDays, mode === 'annual' ? 365 : 30)) * 100)));
+      const a = getActivation();
+      const daysLeft = (a.daysLeft === null || a.daysLeft === undefined) ? null : Number(a.daysLeft);
+      const expired = !a.active || (!a.permanent && daysLeft !== null && daysLeft < 0);
+      const mode = expired ? 'expired' : (a.permanent ? 'permanent' : 'active');
+      const pct = expired ? 0 : (a.permanent ? 100 : Math.max(4, Math.min(100, Math.round(((daysLeft || 0) / 365) * 100))));
       return {
         mode,
         expired,
-        daysLeft,
+        daysLeft: daysLeft === null ? 0 : daysLeft,
         pct,
-        orgCode: orgLicense.orgCode || 'RM-000000',
-        startDateStr: formatIsoDateAr(orgLicense.trialStartedAt),
-        endDateStr: formatIsoDateAr(orgLicense.expiresAt),
-        keyHint: orgLicense.keyHint || ''
+        orgCode: a.deviceId || '—',
+        deviceId: a.deviceId || '',
+        startDateStr: '—',
+        endDateStr: a.permanent ? 'دائم' : (a.expiry ? formatIsoDateAr(a.expiry) : '—'),
+        keyHint: '',
+        plan: a.plan || ''
       };
     }
 
@@ -3673,21 +4157,23 @@ function jsonOut(obj) {
 
     function renderLicenseUI() {
       const st = getLicenseStatus();
+      const daysTxt = st.mode === 'permanent' ? 'دائم' : `${st.daysLeft} ${arPlural(st.daysLeft, 'يوم', 'يومان', 'أيام', 'يوماً')}`;
+
       const pill = document.getElementById('headerLicensePill');
       if (pill) {
         const showPill = !!currentSession && (currentSession.role === 'manager' || currentSession.role === 'data_entry');
         pill.classList.toggle('hidden', !showPill);
-        if (st.mode === 'annual') {
-          pill.textContent = `✅ سنوي (${st.daysLeft} ${arPlural(st.daysLeft,'يوم','يومان','أيام','يوماً')})`;
+        if (st.mode === 'expired') {
+          pill.textContent = '⛔ البرنامج غير مفعّل';
+          pill.className = 'text-[10px] font-black px-2 py-0.5 rounded-full bg-red-600 text-white';
+        } else if (st.mode === 'permanent') {
+          pill.textContent = '✅ تفعيل دائم';
           pill.className = 'text-[10px] font-black px-2 py-0.5 rounded-full bg-emerald-400/25 border border-emerald-300/60 text-emerald-100 hover:bg-emerald-400/35 transition';
-        } else if (st.mode === 'trial') {
-          pill.textContent = `⏳ تجربة: ${st.daysLeft} ${arPlural(st.daysLeft,'يوم','يومان','أيام','يوماً')}`;
+        } else {
+          pill.textContent = `✅ مفعّل (${daysTxt})`;
           pill.className = st.daysLeft <= 7
             ? 'text-[10px] font-black px-2 py-0.5 rounded-full bg-red-500/80 border border-red-200 text-white animate-pulse'
             : 'text-[10px] font-black px-2 py-0.5 rounded-full bg-amber-400/25 border border-amber-300/70 text-amber-200 hover:bg-amber-400/40 transition';
-        } else {
-          pill.textContent = '⛔ منتهي';
-          pill.className = 'text-[10px] font-black px-2 py-0.5 rounded-full bg-red-600 text-white';
         }
       }
 
@@ -3696,63 +4182,81 @@ function jsonOut(obj) {
       const sDays = document.getElementById('settingsLicenseDaysLeft');
       const sBar = document.getElementById('settingsLicenseProgressBar');
       if (sBadge && sText && sDays && sBar) {
-        if (st.mode === 'annual') {
-          sBadge.textContent = 'مفعّل سنوياً ✅';
-          sBadge.className = 'text-[10px] font-black px-2.5 py-1 rounded-full bg-emerald-300 text-emerald-950 shrink-0';
-          sText.textContent = st.keyHint ? `اشتراك سنوي فعّال (مفتاح ****${st.keyHint})` : 'اشتراك سنوي فعّال';
-          sDays.textContent = `متبقي ${st.daysLeft} ${arPlural(st.daysLeft,'يوم','يومان','أيام','يوماً')}`;
-          sDays.className = 'font-black text-emerald-700';
-          sBar.className = 'h-full bg-emerald-600 transition-all';
-        } else if (st.mode === 'trial') {
-          sBadge.textContent = 'فترة تجريبية';
-          sBadge.className = 'text-[10px] font-black px-2.5 py-1 rounded-full bg-amber-400 text-emerald-950 shrink-0';
-          sText.textContent = 'تجربة مجانية لمدة شهر (30 يوماً)';
-          sDays.textContent = `متبقي ${st.daysLeft} ${arPlural(st.daysLeft,'يوم','يومان','أيام','يوماً')}`;
-          sDays.className = st.daysLeft <= 7 ? 'font-black text-red-700' : 'font-black text-amber-700';
-          sBar.className = st.daysLeft <= 7 ? 'h-full bg-red-500 transition-all' : 'h-full bg-amber-500 transition-all';
-        } else {
-          sBadge.textContent = 'منتهي ⛔';
+        if (st.mode === 'expired') {
+          sBadge.textContent = 'غير مفعّل ⛔';
           sBadge.className = 'text-[10px] font-black px-2.5 py-1 rounded-full bg-red-500 text-white shrink-0';
-          sText.textContent = 'انتهت الصلاحية — يلزم التفعيل السنوي';
+          sText.textContent = 'البرنامج متوقف — أدخل كود التفعيل';
           sDays.textContent = '0 يوم';
           sDays.className = 'font-black text-red-700';
           sBar.className = 'h-full bg-red-600 transition-all';
+        } else if (st.mode === 'permanent') {
+          sBadge.textContent = 'مفعّل دائماً ✅';
+          sBadge.className = 'text-[10px] font-black px-2.5 py-1 rounded-full bg-emerald-300 text-emerald-950 shrink-0';
+          sText.textContent = 'تفعيل دائم بكود من الأداة';
+          sDays.textContent = 'دائم';
+          sDays.className = 'font-black text-emerald-700';
+          sBar.className = 'h-full bg-emerald-600 transition-all';
+        } else {
+          sBadge.textContent = 'مفعّل ✅';
+          sBadge.className = 'text-[10px] font-black px-2.5 py-1 rounded-full bg-emerald-300 text-emerald-950 shrink-0';
+          sText.textContent = 'اشتراك مفعّل بكود من الأداة';
+          sDays.textContent = `متبقي ${daysTxt}`;
+          sDays.className = st.daysLeft <= 7 ? 'font-black text-red-700' : 'font-black text-emerald-700';
+          sBar.className = st.daysLeft <= 7 ? 'h-full bg-red-500 transition-all' : 'h-full bg-emerald-600 transition-all';
         }
         sBar.style.width = `${st.pct}%`;
-        document.getElementById('settingsLicenseStartDate').textContent = st.startDateStr;
-        document.getElementById('settingsLicenseEndDate').textContent = st.endDateStr;
-        document.getElementById('settingsCopyOrgCodeBtn').textContent = st.orgCode;
+        const sd = document.getElementById('settingsLicenseStartDate');
+        if (sd) sd.textContent = '—';
+        const ed = document.getElementById('settingsLicenseEndDate');
+        if (ed) ed.textContent = st.endDateStr;
+        const copyBtn = document.getElementById('settingsCopyOrgCodeBtn');
+        if (copyBtn) copyBtn.textContent = st.deviceId || '—';
       }
 
       const quickBox = document.getElementById('quickLicenseStatusBox');
       if (quickBox) {
-        const bg = st.mode === 'annual' ? 'bg-emerald-50 border-emerald-200 text-emerald-950' : (st.mode === 'trial' ? 'bg-amber-50 border-amber-200 text-amber-950' : 'bg-red-50 border-red-200 text-red-950');
-        const label = st.mode === 'annual' ? '✅ اشتراك سنوي مفعّل' : (st.mode === 'trial' ? '⏳ فترة تجريبية (30 يوماً)' : '⛔ انتهت الصلاحية');
+        const bg = st.mode === 'expired' ? 'bg-red-50 border-red-200 text-red-950' : 'bg-emerald-50 border-emerald-200 text-emerald-950';
+        const label = st.mode === 'expired' ? '⛔ البرنامج غير مفعّل' : (st.mode === 'permanent' ? '✅ تفعيل دائم' : '✅ اشتراك مفعّل');
         quickBox.className = `rounded-2xl p-3 border text-center space-y-1 ${bg}`;
-        quickBox.innerHTML = `<div class="font-black text-sm">${label}</div><div class="font-bold">متبقي: ${st.daysLeft} يوم</div><div class="text-[10px] opacity-80">ينتهي في: ${escapeHtml(st.endDateStr)}</div>`;
-        document.getElementById('quickCopyOrgCodeBtn').textContent = st.orgCode;
+        quickBox.innerHTML = `<div class="font-black text-sm">${label}</div><div class="font-bold">${st.mode === 'permanent' ? 'بدون تاريخ انتهاء' : 'متبقي: ' + st.daysLeft + ' يوم'}</div><div class="text-[10px] opacity-80">ينتهي في: ${escapeHtml(st.endDateStr)}</div><div class="text-[10px] opacity-80">رقم الجهاز: <b dir="ltr">${escapeHtml(st.deviceId || '—')}</b></div>`;
+        const qBtn = document.getElementById('quickCopyOrgCodeBtn');
+        if (qBtn) qBtn.textContent = st.deviceId || '—';
       }
 
       const wizOrg = document.getElementById('wizOrgCodeDisplay');
-      if (wizOrg) wizOrg.textContent = st.orgCode;
+      if (wizOrg) wizOrg.textContent = st.deviceId || '—';
     }
 
     function enforceLicenseLock() {
       const st = getLicenseStatus();
       const lockEl = document.getElementById('licenseLockScreen');
       if (!lockEl) return;
-      if (st.expired) {
-        lockEl.classList.remove('hidden');
-        document.getElementById('lockReasonBadge').textContent = orgLicense.status === 'annual'
-          ? 'انتهت صلاحية الاشتراك السنوي'
-          : 'انتهت الفترة التجريبية (30 يوماً)';
-        document.getElementById('lockStartDate').textContent = st.startDateStr;
-        document.getElementById('lockEndDate').textContent = st.endDateStr;
-        document.getElementById('lockOrgCode').textContent = st.orgCode;
-        document.getElementById('lockLogoutBtn').classList.toggle('hidden', !currentSession);
-      } else {
+      const isMgr = !!(currentSession && currentSession.role === 'manager');
+      if (!st.expired) {
         lockEl.classList.add('hidden');
+        return;
       }
+      lockEl.classList.remove('hidden');
+      const badge = document.getElementById('lockReasonBadge');
+      if (badge) {
+        badge.textContent = isMgr
+          ? 'البرنامج غير مفعّل — الصق كود التفعيل'
+          : 'البرنامج متوقف — انتهى اشتراك الإدارة';
+      }
+      const form = document.getElementById('lockActivationForm');
+      if (form) form.classList.toggle('hidden', !isMgr);
+      const note = document.getElementById('lockNonManagerNote');
+      if (note) note.classList.toggle('hidden', isMgr);
+      const startEl = document.getElementById('lockStartDate');
+      if (startEl) startEl.textContent = '—';
+      const endEl = document.getElementById('lockEndDate');
+      if (endEl) endEl.textContent = st.endDateStr;
+      const codeEl = document.getElementById('lockOrgCode');
+      if (codeEl) codeEl.textContent = st.deviceId || '—';
+      const nameEl = document.getElementById('lockOrgName');
+      if (nameEl) nameEl.textContent = getOrgName();
+      const logoEl = document.getElementById('lockOrgLogo');
+      if (logoEl) logoEl.src = safeLogoDataUrl(orgBranding && orgBranding.logoDataUrl);
     }
 
     function applyCloudBrandingAndLicense(data) {
@@ -3814,61 +4318,28 @@ function jsonOut(obj) {
     }
 
     async function activateLicenseKey(rawKeyInput, overrideSheetUrl = null) {
-      const normalized = normalizeLicenseKey(rawKeyInput);
-      if (!normalized || normalized.length < 10) {
-        return { ok: false, error: 'صيغة مفتاح التفعيل غير صحيحة' };
+      const code = String(rawKeyInput || '').trim();
+      if (!code) {
+        showToast('اكتب كود التفعيل اللي طالع من أداة التفعيل', 'error');
+        return { ok: false };
       }
-
-      const sheetUrl = (overrideSheetUrl !== null ? overrideSheetUrl : getSheetUrl()).trim();
-      if (sheetUrl && navigator.onLine !== false) {
-        try {
-          const res = await callSheetApi({
-            action: 'activate_license',
-            licenseKey: normalized,
-            orgCode: orgLicense.orgCode
-          }, sheetUrl);
-          if (res && res.ok) {
-            renderLicenseUI();
-            enforceLicenseLock();
-            return { ok: true, durationDays: res.durationDays || 365, source: 'cloud' };
-          }
-          if (res && res.error && !res.skipped) {
-            return { ok: false, error: res.error };
-          }
-        } catch (err) {
-          return { ok: false, error: err.message || 'تعذر التحقق من مفتاح التفعيل أونلاين' };
-        }
+      showToast('جاري التحقق من كود التفعيل…', 'warning');
+      let res = null;
+      try {
+        res = await callSheetApi({ action: 'activate_license', code: code }, overrideSheetUrl || null);
+      } catch (err) {
+        showToast('تعذر الاتصال بشيت الإدارة للتحقق من الكود', 'error');
+        return { ok: false, error: String(err && err.message || err) };
       }
-
-      // Local-only fallback for keys issued inside this device's Owner Issuer tool (stored as SHA-256 hash only)
-      const keyHash = sha256Hex('rm_lic::' + normalized);
-      const match = localIssuedKeys.find(k => k.keyHash === keyHash);
-      if (!match) {
-        return { ok: false, error: sheetUrl ? 'يرجى الاتصال بالإنترنت للتحقق من المفتاح' : 'مفتاح التفعيل غير صحيح أو غير مسجل' };
+      if (res && res.ok) {
+        applyActivation(res.activation || {});
+        renderLicenseUI();
+        enforceLicenseLock();
+        showToast(res.permanent ? 'تم تفعيل البرنامج تفعيل دائم ✅' : `تم التفعيل — ينتهي في ${formatIsoDateAr(res.expiry)} ✅`, 'success');
+        return res;
       }
-      if (match.status !== 'UNUSED') {
-        return { ok: false, error: 'تم استخدام هذا المفتاح مسبقاً' };
-      }
-      if (match.orgCode && match.orgCode !== 'ANY' && match.orgCode !== orgLicense.orgCode) {
-        return { ok: false, error: 'هذا المفتاح مخصص لمؤسسة أخرى' };
-      }
-      const now = new Date();
-      const curExpMs = orgLicense.expiresAt ? new Date(orgLicense.expiresAt).getTime() : 0;
-      const baseMs = Math.max(now.getTime(), isFinite(curExpMs) ? curExpMs : 0);
-      const days = Math.max(1, parseInt(match.durationDays, 10) || 365);
-      match.status = 'USED';
-      match.usedAt = now.toISOString();
-      saveLocalIssuedKeys();
-
-      orgLicense.status = days >= 180 ? 'annual' : 'trial';
-      orgLicense.expiresAt = new Date(baseMs + days * 86400000).toISOString();
-      orgLicense.activatedAt = now.toISOString();
-      orgLicense.lastSeenAt = now.toISOString();
-      orgLicense.keyHint = normalized.slice(-4);
-      saveLicense();
-      renderLicenseUI();
-      enforceLicenseLock();
-      return { ok: true, durationDays: days, source: 'local' };
+      showToast((res && res.error) || 'الكود غير صحيح', 'error');
+      return res || { ok: false };
     }
 
     function compressAndValidateLogo(file) {
@@ -4546,6 +5017,7 @@ function jsonOut(obj) {
             if (Array.isArray(res.visits)) {
               mergeVisitsFromCloud(res.visits, role === 'tester' ? currentSession.username : null);
             }
+            if (res.activation) applyActivation(res.activation);
 
             document.getElementById('loginPassword').value = '';
             showToast(`أهلاً بك ${currentSession.fullName} — ${getRoleMeta(role).label}`, 'success');
@@ -4554,7 +5026,18 @@ function jsonOut(obj) {
           }
 
           // Strict rejection from Sheet — display exact guidance to contact Data Entry
-          if (res && res.errorCode === 'USER_NOT_FOUND') {
+          if (res && res.activation) applyActivation(res.activation);
+          if (res && res.errorCode === 'ORG_INACTIVE') {
+            renderLicenseUI();
+            enforceLicenseLock();
+            showLoginError('البرنامج متوقف', (res && res.error) || 'انتهى اشتراك الإدارة — تواصل مع الإدارة لتفعيله.');
+          } else if (res && res.errorCode === 'ACCOUNT_EXPIRED') {
+            showLoginError('حسابك موقوف', (res && res.error) || 'انتهى اشتراك حسابك — تواصل مع الإدارة لتجديده.');
+          } else if (res && res.errorCode === 'ACCOUNT_NOT_STARTED') {
+            showLoginError('الحساب لسه ما اشتغلش', (res && res.error) || 'حسابك هيبدأ في تاريخ لاحق — تواصل مع الإدارة.');
+          } else if (res && res.errorCode === 'ACCOUNT_NOT_ACTIVATED') {
+            showLoginError('حسابك مستني تفعيل', (res && res.error) || 'الإدارة لسه ما فعّلتش حسابك — تواصل مع مدير النظام.');
+          } else if (res && res.errorCode === 'USER_NOT_FOUND') {
             showLoginError(
               'الحساب غير مسجل في شيت الإدارة',
               'اسم المستخدم غير موجود أو لم يتم تفعيله بعد. يرجى التواصل مع مدخل البيانات لتفعيل حسابك.'
@@ -5346,6 +5829,42 @@ function jsonOut(obj) {
       }
     });
 
+    function accountActivationLabel(t) {
+      if (!t) return '';
+      if (normalizeRole(t.role) === 'manager') return '👑 حساب الإدارة — التفعيل بكود البرنامج';
+      const now = Date.now();
+      if (t.activatedAt && new Date(t.activatedAt).getTime() > now) return `⏳ يبدأ في ${formatIsoDateAr(t.activatedAt)}`;
+      if (t.expiresAt) {
+        const endMs = new Date(t.expiresAt).getTime();
+        if (endMs < now) return `⛔ منتهي في ${formatIsoDateAr(t.expiresAt)}`;
+        const days = Math.max(0, Math.ceil((endMs - now) / 86400000));
+        return `✅ مفعّل لحد ${formatIsoDateAr(t.expiresAt)} (${days} يوم)`;
+      }
+      return '⚠️ لسه ما اتفعّلش';
+    }
+
+    function accountActivationClass(t) {
+      const label = accountActivationLabel(t);
+      if (label.indexOf('⛔') === 0) return 'text-red-700';
+      if (label.indexOf('✅') === 0) return 'text-emerald-700';
+      if (label.indexOf('👑') === 0) return 'text-amber-700';
+      return 'text-slate-500';
+    }
+
+    function openAccountActivationModal(t) {
+      document.getElementById('accountActivationTargetUsername').value = t.username;
+      document.getElementById('accountActivationTargetName').textContent = `${t.fullName} (${t.username})`;
+      const today = new Date();
+      const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      document.getElementById('accountActivationStart').value = t.activatedAt ? formatIsoDateAr(t.activatedAt) : iso(today);
+      document.getElementById('accountActivationEnd').value = t.expiresAt ? formatIsoDateAr(t.expiresAt) : '';
+      document.getElementById('accountActivationDuration').value = '365';
+      const hint = document.getElementById('accountActivationHint');
+      const st = getLicenseStatus();
+      if (hint) hint.textContent = st.mode === 'permanent' ? 'اشتراك الإدارة دائم — مفيش حد أقصى لتاريخ الحساب.' : `أقصى تاريخ مسموح: ${st.endDateStr} (نهاية اشتراك الإدارة).`;
+      document.getElementById('accountActivationModal').classList.remove('hidden');
+    }
+
     function buildPermsChipsHtml(t) {
       if (t.role !== 'data_entry') return '';
       const p = normalizePermissions('data_entry', t.permissions);
@@ -5396,6 +5915,7 @@ function jsonOut(obj) {
                 المستخدم: <b dir="ltr" class="text-slate-800">${escapeHtml(t.username)}</b> • المقر: <b>${escapeHtml(t.residence)}</b>
                 ${t.phone ? `• 📞 <span data-latin>${escapeHtml(t.phone)}</span>` : ''}
               </div>
+              <div class="text-[10px] font-bold mt-1 ${accountActivationClass(t)}">${accountActivationLabel(t)}</div>
               ${buildPermsChipsHtml(t)}
             </div>
           </div>
@@ -5412,6 +5932,12 @@ function jsonOut(obj) {
               <button type="button" data-edit-role="${escapeHtml(t.username)}"
                 class="min-h-[44px] py-1.5 px-2 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-800 text-[11px] font-bold hover:bg-indigo-100 transition">
                 🛡️ الدور والصلاحيات
+              </button>
+            ` : ''}
+            ${isMgr && normalizeRole(t.role) !== 'manager' ? `
+              <button type="button" data-activate-account="${escapeHtml(t.username)}"
+                class="min-h-[44px] py-1.5 px-2 rounded-xl bg-emerald-600 text-white text-[11px] font-bold hover:bg-emerald-700 transition">
+                🔐 تفعيل الحساب
               </button>
             ` : ''}
             <button type="button" data-reset-pass="${escapeHtml(t.username)}"
@@ -5463,6 +5989,9 @@ function jsonOut(obj) {
           });
         }
 
+        const actBtn = div.querySelector('[data-activate-account]');
+        if (actBtn) actBtn.addEventListener('click', () => openAccountActivationModal(t));
+
         div.querySelector('[data-reset-pass]').addEventListener('click', () => {
           document.getElementById('resetTesterTargetUsername').value = t.username;
           document.getElementById('resetTesterTargetName').textContent = `${t.fullName} (${t.username})`;
@@ -5500,6 +6029,54 @@ function jsonOut(obj) {
         container.appendChild(div);
       });
     }
+
+    document.getElementById('closeAccountActivationBtn').addEventListener('click', () => {
+      document.getElementById('accountActivationModal').classList.add('hidden');
+    });
+
+    document.getElementById('accountActivationForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const targetUser = document.getElementById('accountActivationTargetUsername').value;
+      const t = testersList.find(item => item.username.toLowerCase() === targetUser.toLowerCase());
+      if (!t) return;
+      const dur = document.getElementById('accountActivationDuration').value;
+      const startVal = document.getElementById('accountActivationStart').value;
+      let endVal = document.getElementById('accountActivationEnd').value;
+      if (!endVal) {
+        if (dur === 'org') {
+          const st = getLicenseStatus();
+          endVal = st.mode === 'permanent' ? '' : formatIsoDateAr(getActivation().expiry);
+        } else {
+          const d = new Date();
+          d.setDate(d.getDate() + (parseInt(dur, 10) || 30));
+          endVal = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        }
+      }
+      const btn = document.getElementById('accountActivationSubmitBtn');
+      btn.disabled = true;
+      try {
+        const res = await callSheetApi({
+          action: 'set_account_activation',
+          username: t.username,
+          activatedAt: startVal,
+          expiresAt: endVal
+        });
+        if (!res || !res.ok) {
+          showToast((res && res.error) || 'تعذر حفظ تفعيل الحساب', 'error');
+          return;
+        }
+        t.activatedAt = res.activatedAt || '';
+        t.expiresAt = res.expiresAt || '';
+        saveTesters();
+        renderTestersList();
+        document.getElementById('accountActivationModal').classList.add('hidden');
+        showToast(`تم تفعيل حساب (${t.fullName}) لحد ${endVal || 'نهاية اشتراك الإدارة'}`, 'success');
+      } catch (err) {
+        showToast(err.message || 'خطأ في حفظ التفعيل', 'error');
+      } finally {
+        btn.disabled = false;
+      }
+    });
 
     document.getElementById('closeEditRoleModalBtn').addEventListener('click', () => {
       document.getElementById('editAccountRoleModal').classList.add('hidden');
@@ -6086,7 +6663,9 @@ function jsonOut(obj) {
           active: ct.active !== false,
           createdAt: ct.createdAt || new Date().toISOString(),
           governorate: normalizeGovernorate(ct.governorate),
-          isSupervisor: String(ct.role || '') === 'supervisor'
+          isSupervisor: String(ct.role || '') === 'supervisor',
+          activatedAt: ct.activatedAt || '',
+          expiresAt: ct.expiresAt || ''
         });
       });
 
