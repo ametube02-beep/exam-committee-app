@@ -146,7 +146,7 @@
           <img id="authLogoImg" src="raihanat-logo.png" alt="شعار المؤسسة" draggable="false" class="w-full h-full object-contain rounded-xl pointer-events-none" onerror="this.src='icon-192.png';">
         </div>
         <h2 id="authOrgTitle" class="text-xl font-black text-amber-300 tracking-wide">مختبري مؤسسة ريحانة المدينة</h2>
-        <p id="loginVersionLine" class="text-[10px] text-emerald-100/80 mt-1">الإصدار <span id="loginVersionValue">1.9</span></p>
+        <p id="loginVersionLine" class="text-[10px] text-emerald-100/80 mt-1">الإصدار <span id="loginVersionValue">2.0</span></p>
         <p id="authOrgSubtitle" class="text-xs text-emerald-100 mt-1 opacity-90">عطاء مستمر • متابعة الحركات وساعات العمل بالعنوان العربي وجوجل شيت</p>
       </div>
 
@@ -688,7 +688,16 @@
             class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white focus:border-indigo-600 outline-none text-sm font-bold">
             <option value="tester">👤 مختبر (تسجيل دخول/خروج باللوكيشن)</option>
             <option value="data_entry">📝 مدخل بيانات (بصلاحيات مخصصة أونلاين)</option>
+            <option value="supervisor">🏛️ مشرف محافظة (صلاحيات مدخل البيانات + إدارة مدخلي محافظته)</option>
             <option value="manager">👑 مدير (صلاحيات إدارية كاملة)</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">المحافظة التابع لها الحساب</label>
+          <select id="editAccountGovernorate"
+            class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white focus:border-indigo-600 outline-none text-sm font-bold">
+            <option value="الجيزة">الجيزة</option>
           </select>
         </div>
 
@@ -902,6 +911,13 @@
           <div class="flex items-center justify-between gap-2 text-[11px] bg-emerald-800/45 px-2.5 py-1 rounded-lg">
             <span id="periodDateRangeLabel" class="text-emerald-100 font-medium truncate">...</span>
             <span id="cloudSyncBadge" class="shrink-0 font-bold text-amber-300">☁️ غير مربوط بشيت</span>
+          </div>
+          <div id="govFilterRow" class="hidden items-center justify-between gap-2 text-[11px] bg-amber-400/15 border border-amber-300/40 px-2.5 py-1 rounded-lg">
+            <span class="text-amber-200 font-bold shrink-0">🏛️ المحافظة</span>
+            <select id="managerGovFilter"
+              class="bg-emerald-950 text-white font-bold text-[11px] py-1 px-2 rounded-lg border border-amber-400/50 focus:outline-none max-w-[190px] truncate">
+              <option value="">كل المحافظات</option>
+            </select>
           </div>
         </div>
       </div>
@@ -1155,6 +1171,7 @@
                   class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white focus:border-emerald-600 outline-none text-xs font-bold text-slate-800">
                   <option value="tester">👤 مختبر (صفحة المختبر + لوكيشن + صفحة خاصة بالشيت)</option>
                   <option value="data_entry">📝 مدخل بيانات (صلاحيات مخصصة أونلاين)</option>
+                  <option value="supervisor">🏛️ مشرف محافظة (كل صلاحيات مدخل البيانات + إضافة مدخلي بيانات في محافظته)</option>
                   <option value="manager">👑 مدير (صلاحيات إدارية كاملة)</option>
                 </select>
               </div>
@@ -1163,6 +1180,15 @@
                 <input type="tel" id="newTesterPhone" dir="ltr" placeholder="01xxxxxxxxx"
                   class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:border-emerald-600 outline-none text-sm text-right">
               </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">المحافظة التابع لها الحساب <span class="text-red-500">*</span></label>
+              <select id="newTesterGovernorate"
+                class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white focus:border-emerald-600 outline-none text-sm font-bold text-slate-800">
+                <option value="الجيزة">الجيزة</option>
+              </select>
+              <p id="newTesterGovHint" class="hidden text-[10px] text-emerald-700 font-bold mt-1">🏛️ محافظتك محددة تلقائياً — الحساب هيبقى تابع لها فقط</p>
             </div>
 
             <!-- Granular Permissions Box (Shown when Role = data_entry) -->
@@ -1638,8 +1664,8 @@
     const KEY_LOCAL_ISSUED_KEYS = 'raihanat_local_issued_keys';
     const KEY_LAST_BACKUP = 'raihanat_last_backup_at';
     const KEY_VERIFIED_SESSION = 'raihanat_verified_session';
-    const APP_VERSION_NAME = '1.9';
-    const APP_VERSION_CODE = 10;
+    const APP_VERSION_NAME = '2.0';
+    const APP_VERSION_CODE = 11;
     const BUILT_IN_SHEET_URL = 'https://script.google.com/macros/s/AKfycbz22vNRG3Xq0uisjCftjeMb2WXqquBYiQ1YXmnmQlEBSfFF4AHLgN3QPA4iRY7ncZJ2Hg/exec';
     const APP_UPDATE_URL = 'https://ametube02-beep.github.io/exam-committee-app/version.json';
     const APP_DOWNLOAD_URL = 'https://ametube02-beep.github.io/exam-committee-app/exam-committee.apk';
@@ -1742,7 +1768,52 @@
     let isCloudSyncing = false;
     let lastLiveSyncTimeStr = '';
 
+    const GOVERNORATES = ["الجيزة", "القاهرة", "الإسكندرية", "القليوبية", "الشرقية", "الدقهلية", "الغربية", "المنوفية", "البحيرة", "كفر الشيخ", "دمياط", "بورسعيد", "الإسماعيلية", "السويس", "شمال سيناء", "جنوب سيناء", "الفيوم", "بني سويف", "المنيا", "أسيوط", "سوهاج", "قنا", "الأقصر", "أسوان", "البحر الأحمر", "الوادي الجديد", "مطروح"];
+    const DEFAULT_GOVERNORATE = 'الجيزة';
+    let managerGovFilter = '';
+
+    function normalizeGovernorate(g) {
+      const v = String(g || '').trim();
+      return v || DEFAULT_GOVERNORATE;
+    }
+
+    function myGovernorate() {
+      if (!currentSession) return '';
+      if (currentSession.role === 'manager') return '';
+      return normalizeGovernorate(currentSession.governorate);
+    }
+
+    function activeGovernorateScope() {
+      if (currentSession && currentSession.role === 'manager') return managerGovFilter || '';
+      return myGovernorate();
+    }
+
+    function recordGovernorate(rec) {
+      return normalizeGovernorate(rec && rec.governorate);
+    }
+
+    function inGovernorateScope(rec) {
+      const g = activeGovernorateScope();
+      if (!g) return true;
+      return recordGovernorate(rec) === g;
+    }
+
+    function governorateOfTester(username) {
+      const u = String(username || '').trim().toLowerCase();
+      const t = testersList.find(x => String(x.username || '').trim().toLowerCase() === u);
+      return t ? normalizeGovernorate(t.governorate) : (myGovernorate() || DEFAULT_GOVERNORATE);
+    }
+
+    function accountForServer(acc) {
+      if (!acc || typeof acc !== 'object') return acc;
+      const out = Object.assign({}, acc);
+      if (out.isSupervisor) out.role = 'supervisor';
+      out.governorate = normalizeGovernorate(out.governorate);
+      return out;
+    }
+
     function normalizeRole(role) {
+      if (role === 'supervisor') return 'data_entry';
       if (role === 'manager' || role === 'data_entry' || role === 'tester') return role;
       return 'tester';
     }
@@ -1773,12 +1844,15 @@
       return false;
     }
 
-    function getRoleMeta(role) {
+    function getRoleMeta(role, isSupervisor) {
       const r = normalizeRole(role);
       if (r === 'manager') {
         return { label: '👑 مدير', fullLabel: '👑 مدير النظام', badgeClass: 'bg-amber-100 text-amber-900 border-amber-300' };
       }
       if (r === 'data_entry') {
+        if (isSupervisor) {
+          return { label: '🏛️ مشرف محافظة', fullLabel: '🏛️ مشرف محافظة', badgeClass: 'bg-sky-100 text-sky-900 border-sky-300' };
+        }
         return { label: '📝 مدخل بيانات', fullLabel: '📝 مدخل بيانات', badgeClass: 'bg-indigo-100 text-indigo-900 border-indigo-300' };
       }
       return { label: '👤 مختبر', fullLabel: '👤 مختبر', badgeClass: 'bg-emerald-100 text-emerald-900 border-emerald-300' };
@@ -1870,6 +1944,7 @@ const TESTERS_SHEET = "حسابات_المختبرين";
 const HOLIDAYS_SHEET = "الإجازات_الرسمية";
 const SETTINGS_SHEET = "إعدادات_الترخيص_والمؤسسة";
 const KEYS_SHEET = "التراخيص_والمفاتيح";
+const DEFAULT_GOVERNORATE = "الجيزة";
 const ARABIC_DAYS_GS = ["الأحد", "الإثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"];
 
 function onOpen() {
@@ -2044,7 +2119,7 @@ function getOwnerEmailSafe() {
 }
 
 function getOrCreateSheets() {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const ss = SpreadsheetApp.getActiveSpreadsheet() || SpreadsheetApp.openById("1uMQSBflTsdZQAwq6zVTGRvq4Kyj7w3whs-LBbhSiLtA");
 
   let visits = ss.getSheetByName(VISITS_SHEET);
   if (!visits) {
@@ -2054,19 +2129,24 @@ function getOrCreateSheets() {
       "المعرف", "التاريخ", "اسم المختبر", "اسم المستخدم", "اسم الدار",
       "صاحب الدار", "من (المقر)", "إلى (البلد)", "عدد الطلاب", "المصاريف",
       "ميعاد الدخول", "لوكيشن الدخول", "ميعاد الانصراف", "لوكيشن الانصراف",
-      "عدد الساعات", "الحالة", "ملاحظات", "تاريخ التحديث"
+      "عدد الساعات", "الحالة", "ملاحظات", "تاريخ التحديث", "المحافظة"
     ];
     visits.appendRow(headers);
     visits.getRange(1, 1, 1, headers.length)
       .setBackground("#85A7D2").setFontColor("#FFFFFF").setFontWeight("bold").setHorizontalAlignment("center");
     visits.setFrozenRows(1);
+  } else {
+    const vLastCol = visits.getLastColumn();
+    if (vLastCol < 19) {
+      visits.getRange(1, 19).setValue("المحافظة").setBackground("#85A7D2").setFontColor("#FFFFFF").setFontWeight("bold").setHorizontalAlignment("center");
+    }
   }
 
   let testers = ss.getSheetByName(TESTERS_SHEET);
   if (!testers) {
     testers = ss.insertSheet(TESTERS_SHEET);
     testers.setRightToLeft(true);
-    const tHeaders = ["username", "passwordHash", "fullName", "residence", "phone", "active", "createdAt", "role", "permissionsJson"];
+    const tHeaders = ["username", "passwordHash", "fullName", "residence", "phone", "active", "createdAt", "role", "permissionsJson", "governorate"];
     testers.appendRow(tHeaders);
     testers.getRange(1, 1, 1, tHeaders.length)
       .setBackground("#047857").setFontColor("#FFFFFF").setFontWeight("bold");
@@ -2077,6 +2157,9 @@ function getOrCreateSheets() {
     if (lastCol < 9) {
       testers.getRange(1, 8).setValue("role").setBackground("#047857").setFontColor("#FFFFFF").setFontWeight("bold");
       testers.getRange(1, 9).setValue("permissionsJson").setBackground("#047857").setFontColor("#FFFFFF").setFontWeight("bold");
+    }
+    if (testers.getLastColumn() < 10) {
+      testers.getRange(1, 10).setValue("governorate").setBackground("#047857").setFontColor("#FFFFFF").setFontWeight("bold");
     }
   }
 
@@ -2220,13 +2303,19 @@ function getOrCreateTesterSheet(ss, testerName, testerUsername) {
 
 function parsePermsSafe(jsonStr, role) {
   try {
-    if (jsonStr) return JSON.parse(String(jsonStr));
+    if (jsonStr) {
+      const parsed = JSON.parse(String(jsonStr));
+      if (parsed && typeof parsed === "object" && Object.keys(parsed).length > 0) return parsed;
+    }
   } catch (e) {}
   if (role === "manager") {
     return { canViewAll: true, canAddEditVisits: true, canDeleteVisits: true, canExportExcel: true, canManageTesters: true, canManageHolidays: true, canManageGoogleSheet: true };
   }
   if (role === "data_entry") {
     return { canViewAll: true, canAddEditVisits: true, canDeleteVisits: false, canExportExcel: true, canManageTesters: false, canManageHolidays: true };
+  }
+  if (role === "supervisor") {
+    return { canViewAll: true, canAddEditVisits: true, canDeleteVisits: true, canExportExcel: true, canManageTesters: true, canManageHolidays: true };
   }
   return {};
 }
@@ -2246,7 +2335,8 @@ function readAccounts(testersSheet) {
       active: String(tRows[i][5]).toUpperCase() !== "FALSE",
       createdAt: String(tRows[i][6] || ""),
       role: role,
-      permissions: parsePermsSafe(tRows[i][8], role)
+      permissions: parsePermsSafe(tRows[i][8], role),
+      governorate: String(tRows[i][9] || DEFAULT_GOVERNORATE).trim() || DEFAULT_GOVERNORATE
     });
   }
   return list;
@@ -2273,6 +2363,24 @@ function getSessionRecordGS(token) {
   }
 }
 
+function actorGovScope(actor) {
+  if (!actor) return "";
+  if (actor.role === "manager") return "";
+  return String(actor.governorate || DEFAULT_GOVERNORATE).trim() || DEFAULT_GOVERNORATE;
+}
+
+function sameGovernorate(actor, targetGov) {
+  const scope = actorGovScope(actor);
+  if (!scope) return true;
+  return String(targetGov || DEFAULT_GOVERNORATE).trim() === scope;
+}
+
+function findAccountByUsername(accounts, username) {
+  const u = String(username || "").trim().toLowerCase();
+  if (!u || !Array.isArray(accounts)) return null;
+  return accounts.find(a => a.username === u) || null;
+}
+
 function verifyActor(testersSheet, body, requiredScope, targetUsername) {
   const accounts = readAccounts(testersSheet);
   const actor = body && body.actor;
@@ -2292,29 +2400,40 @@ function verifyActor(testersSheet, body, requiredScope, targetUsername) {
       return { allowed: false, error: "غير مصرح: الحساب غير موجود أو غير مفعّل في شيت الإدارة" };
     }
   }
-  if (found.role === "manager") return { allowed: true, actor: found };
+  const ok = { allowed: true, actor: found, accounts: accounts };
+  if (found.role === "manager") return ok;
+  const isStaff = found.role === "data_entry" || found.role === "supervisor";
+  const perms = found.permissions || {};
   if (requiredScope === "view_all") {
-    if (found.role === "data_entry" && (found.permissions.canViewAll || found.permissions.canManageTesters)) {
-      return { allowed: true, actor: found };
-    }
-    return { allowed: false, error: "ليس لديك صلاحية عرض كافة البيانات" };
+    if (found.role === "supervisor") return ok;
+    if (isStaff && (perms.canViewAll || perms.canManageTesters)) return ok;
+    return { allowed: false, error: "ليس لديك صلاحية عرض بيانات الحركات" };
   }
   if (requiredScope === "manage_testers") {
-    if (found.role === "data_entry" && found.permissions.canManageTesters) return { allowed: true, actor: found };
-    return { allowed: false, error: "هذه الصلاحية للمدير أو من لديه صلاحية إدارة المختبرين فقط" };
+    if (found.role === "supervisor") return ok;
+    if (isStaff && perms.canManageTesters) return ok;
+    return { allowed: false, error: "هذه الصلاحية للمدير أو مشرف المحافظة أو من لديه صلاحية إدارة المختبرين فقط" };
+  }
+  if (requiredScope === "manage_accounts") {
+    if (found.role === "supervisor") return ok;
+    return { allowed: false, error: "إنشاء أو تعديل حسابات مدخلي البيانات متاح للإدارة أو مشرف المحافظة فقط" };
   }
   if (requiredScope === "manage_holidays") {
-    if (found.role === "data_entry" && found.permissions.canManageHolidays) return { allowed: true, actor: found };
-    return { allowed: false, error: "هذه الصلاحية للمدير أو من لديه صلاحية الإجازات فقط" };
+    if (found.role === "supervisor") return ok;
+    if (isStaff && perms.canManageHolidays) return ok;
+    return { allowed: false, error: "هذه الصلاحية للمدير أو مشرف المحافظة أو من لديه صلاحية الإجازات فقط" };
   }
   if (requiredScope === "save_visit") {
-    if (found.role === "data_entry" && found.permissions.canAddEditVisits) return { allowed: true, actor: found };
-    if (found.role === "tester" && String(targetUsername || "").trim().toLowerCase() === found.username) return { allowed: true, actor: found };
+    if (found.role === "tester") {
+      if (String(targetUsername || "").trim().toLowerCase() === found.username) return ok;
+      return { allowed: false, error: "ليس لديك صلاحية تسجيل أو تعديل هذه الحركة" };
+    }
+    if (isStaff && perms.canAddEditVisits) return ok;
     return { allowed: false, error: "ليس لديك صلاحية تسجيل أو تعديل هذه الحركة" };
   }
   if (requiredScope === "delete_visit") {
-    if (found.role === "data_entry" && found.permissions.canDeleteVisits) return { allowed: true, actor: found };
-    if (found.role === "tester") return { allowed: true, actor: found };
+    if (found.role === "tester") return ok;
+    if (isStaff && perms.canDeleteVisits) return ok;
     return { allowed: false, error: "ليس لديك صلاحية حذف الحركات" };
   }
   if (requiredScope === "manager_only") {
@@ -2332,7 +2451,8 @@ function stripAccountSecret(acc) {
     active: acc.active,
     createdAt: acc.createdAt,
     role: acc.role,
-    permissions: acc.permissions
+    permissions: acc.permissions,
+    governorate: acc.governorate || DEFAULT_GOVERNORATE
   };
 }
 
@@ -2356,7 +2476,9 @@ function upsertAccountRow(testersSheet, ss, t) {
     }
   }
   const existingPassHash = foundRow > 0 ? String(rows[foundRow - 1][1] || "") : "";
+  const existingGov = foundRow > 0 ? String(rows[foundRow - 1][9] || "").trim() : "";
   const finalPassHash = t.passwordHash ? String(t.passwordHash) : existingPassHash;
+  const finalGov = String(t.governorate || existingGov || DEFAULT_GOVERNORATE).trim() || DEFAULT_GOVERNORATE;
   const role = String(t.role || "tester");
   const permsJson = JSON.stringify(t.permissions || parsePermsSafe("", role));
   const rowValues = [
@@ -2368,7 +2490,8 @@ function upsertAccountRow(testersSheet, ss, t) {
     t.active === false ? "FALSE" : "TRUE",
     t.createdAt || new Date().toISOString(),
     role,
-    permsJson
+    permsJson,
+    finalGov
   ];
   if (foundRow > 0) {
     testersSheet.getRange(foundRow, 1, 1, rowValues.length).setValues([rowValues]);
@@ -2459,7 +2582,7 @@ function upsertVisitIntoBothSheets(ss, visitsSheet, v) {
     v.checkInTimeDisplay || v.checkInTime || "—", inLocCell,
     v.checkOutTimeDisplay || v.checkOutTime || "—", outLocCell,
     v.hoursDecimal ? Number(v.hoursDecimal) : 0, v.status || "مكتمل",
-    v.notes || "", updatedLabel
+    v.notes || "", updatedLabel, String(v.governorate || DEFAULT_GOVERNORATE).trim() || DEFAULT_GOVERNORATE
   ];
 
   // 1. Update Master Sheet
@@ -2690,11 +2813,25 @@ function doPost(e) {
       if (!auth.allowed) return jsonOut({ ok: false, error: auth.error });
       const targetAcc = body.tester || {};
       const targetRole = String(targetAcc.role || "tester");
-      if (auth.actor && auth.actor.role !== "manager" && targetRole !== "tester") {
-        return jsonOut({ ok: false, error: "تعديل أو إنشاء أدوار المدير ومدخل البيانات متاح للمدير فقط" });
+      const isMgr = auth.actor.role === "manager";
+      const existingAcc = findAccountByUsername(auth.accounts, targetAcc.username);
+      if (!isMgr) {
+        const mayCreateDataEntry = auth.actor.role === "supervisor" && targetRole === "data_entry";
+        if (targetRole !== "tester" && !mayCreateDataEntry) {
+          return jsonOut({ ok: false, error: "تعديل أو إنشاء هذا الدور متاح للمدير فقط" });
+        }
+        if (existingAcc && existingAcc.role === "manager") {
+          return jsonOut({ ok: false, error: "لا يمكن تعديل حساب المدير" });
+        }
+        if (existingAcc && !sameGovernorate(auth.actor, existingAcc.governorate)) {
+          return jsonOut({ ok: false, error: "هذا الحساب تابع لمحافظة أخرى — لا يمكنك تعديله" });
+        }
+        targetAcc.governorate = actorGovScope(auth.actor);
+      } else {
+        targetAcc.governorate = String(targetAcc.governorate || (existingAcc && existingAcc.governorate) || DEFAULT_GOVERNORATE).trim() || DEFAULT_GOVERNORATE;
       }
       upsertAccountRow(testers, ss, targetAcc);
-      return jsonOut({ ok: true, sheetUrl: ss.getUrl(), ownerEmail });
+      return jsonOut({ ok: true, governorate: targetAcc.governorate, sheetUrl: ss.getUrl(), ownerEmail });
     }
 
     if (action === "sync_all_bundle") {
@@ -2755,10 +2892,14 @@ function doPost(e) {
       for (let i = 1; i < rows.length; i++) {
         if (String(rows[i][0]).trim().toLowerCase() === username) {
           const targetRole = String(rows[i][7] || "tester").trim();
+          const targetGov = String(rows[i][9] || "").trim() || DEFAULT_GOVERNORATE;
           if (targetRole === "manager") {
             return jsonOut({ ok: false, error: "لا يمكن حذف حساب المدير الرئيسي" });
           }
-          if (auth.actor && auth.actor.role !== "manager" && targetRole !== "tester") {
+          if (!sameGovernorate(auth.actor, targetGov)) {
+            return jsonOut({ ok: false, error: "هذا الحساب تابع لمحافظة أخرى — لا يمكنك حذفه" });
+          }
+          if (auth.actor && auth.actor.role !== "manager" && targetRole !== "tester" && !(auth.actor.role === "supervisor" && targetRole === "data_entry")) {
             return jsonOut({ ok: false, error: "حذف هذا الدور متاح للمدير فقط" });
           }
           testers.deleteRow(i + 1);
@@ -2790,7 +2931,11 @@ function doPost(e) {
       for (let i = 1; i < rows.length; i++) {
         if (String(rows[i][0]).trim().toLowerCase() === targetUser) {
           const targetRole = String(rows[i][7] || "tester").trim();
-          if (auth.actor && auth.actor.role !== "manager" && targetRole !== "tester") {
+          const targetGov = String(rows[i][9] || "").trim() || DEFAULT_GOVERNORATE;
+          if (!sameGovernorate(auth.actor, targetGov)) {
+            return jsonOut({ ok: false, error: "هذا الحساب تابع لمحافظة أخرى — لا يمكنك تغيير كلمة مروره" });
+          }
+          if (auth.actor && auth.actor.role !== "manager" && targetRole !== "tester" && !(auth.actor.role === "supervisor" && targetRole === "data_entry")) {
             return jsonOut({ ok: false, error: "تغيير كلمة مرور هذا الدور متاح للمدير فقط" });
           }
           testers.getRange(i + 1, 2).setValue(newHash);
@@ -2839,16 +2984,21 @@ function doPost(e) {
         phone: acc.phone,
         active: true,
         role: acc.role,
-        permissions: acc.permissions
+        permissions: acc.permissions,
+        governorate: acc.governorate
       };
 
-      const canSeeAll = acc.role === "manager" || (acc.role === "data_entry" && acc.permissions.canViewAll);
+      const loginGov = actorGovScope(acc);
+      const canSeeAll = acc.role === "manager" || acc.role === "supervisor" || (acc.role === "data_entry" && (acc.permissions.canViewAll || acc.permissions.canManageTesters));
       const scopedVisits = canSeeAll
-        ? readVisits(visits, null)
-        : (acc.role === "tester" ? readVisits(visits, username) : []);
-      const visibleAccounts = (acc.role === "manager" || (acc.role === "data_entry" && acc.permissions.canManageTesters))
+        ? readVisits(visits, null, loginGov)
+        : (acc.role === "tester" ? readVisits(visits, username, "") : []);
+      const govAccounts = accounts.filter(a => sameGovernorate(acc, a.governorate));
+      const visibleAccounts = (acc.role === "manager")
         ? accounts.map(stripAccountSecret)
-        : (acc.role === "data_entry" ? accounts.filter(a => a.role === "tester").map(a => ({ username: a.username, fullName: a.fullName, residence: a.residence, role: "tester", active: a.active })) : []);
+        : (acc.role === "supervisor" || (acc.role === "data_entry" && acc.permissions.canManageTesters))
+          ? govAccounts.map(stripAccountSecret)
+          : (acc.role === "data_entry" ? govAccounts.filter(a => a.role === "tester").map(a => ({ username: a.username, fullName: a.fullName, residence: a.residence, role: "tester", active: a.active, governorate: a.governorate })) : []);
 
       const cfgLogin = readOrgConfigGS(settings);
       return jsonOut({
@@ -2870,7 +3020,13 @@ function doPost(e) {
       const v = body.visit;
       const auth = verifyActor(testers, body, "save_visit", v && v.testerUsername);
       if (!auth.allowed) return jsonOut({ ok: false, error: auth.error });
-      const resolved = upsertVisitIntoBothSheets(ss, visits, v);
+      const visitOwner = findAccountByUsername(auth.accounts, v && v.testerUsername);
+      const visitGov = visitOwner ? visitOwner.governorate : (String((v && v.governorate) || "").trim() || DEFAULT_GOVERNORATE);
+      if (!sameGovernorate(auth.actor, visitGov)) {
+        return jsonOut({ ok: false, error: "هذه الحركة لمختبر في محافظة أخرى — لا يمكنك تسجيلها أو تعديلها" });
+      }
+      const safeVisit = Object.assign({}, v, { governorate: visitGov });
+      const resolved = upsertVisitIntoBothSheets(ss, visits, safeVisit);
       return jsonOut({
         ok: true,
         sheetUrl: ss.getUrl(),
@@ -2888,8 +3044,12 @@ function doPost(e) {
       for (let i = 1; i < rows.length; i++) {
         if (String(rows[i][0]) === visitId) {
           const rowOwner = String(rows[i][3] || "").trim().toLowerCase();
+          const rowGov = String(rows[i][18] || "").trim() || DEFAULT_GOVERNORATE;
           if (auth.actor && auth.actor.role === "tester" && rowOwner !== auth.actor.username) {
             return jsonOut({ ok: false, error: "لا يمكنك حذف حركة مختبر آخر" });
+          }
+          if (!sameGovernorate(auth.actor, rowGov)) {
+            return jsonOut({ ok: false, error: "هذه الحركة لمختبر في محافظة أخرى — لا يمكنك حذفها" });
           }
           visits.deleteRow(i + 1);
           break;
@@ -2915,12 +3075,13 @@ function doPost(e) {
     if (action === "fetch_all_data") {
       const auth = verifyActor(testers, body, "view_all");
       if (!auth.allowed) return jsonOut({ ok: false, error: auth.error });
-      const allVisits = readVisits(visits, null);
-      const allAccounts = readAccounts(testers);
-      const canSeeAccounts = Boolean(auth.actor && (auth.actor.role === "manager" || (auth.actor.role === "data_entry" && auth.actor.permissions.canManageTesters)));
+      const govScope = actorGovScope(auth.actor);
+      const allVisits = readVisits(visits, null, govScope);
+      const allAccounts = readAccounts(testers).filter(a => sameGovernorate(auth.actor, a.governorate));
+      const canSeeAccounts = Boolean(auth.actor && (auth.actor.role === "manager" || auth.actor.role === "supervisor" || (auth.actor.role === "data_entry" && auth.actor.permissions.canManageTesters)));
       const safeAccounts = canSeeAccounts
         ? allAccounts.map(stripAccountSecret)
-        : allAccounts.filter(a => a.role === "tester").map(a => ({ username: a.username, fullName: a.fullName, residence: a.residence, role: "tester", active: a.active }));
+        : allAccounts.filter(a => a.role === "tester").map(a => ({ username: a.username, fullName: a.fullName, residence: a.residence, role: "tester", active: a.active, governorate: a.governorate }));
       const cfgFetch = readOrgConfigGS(settings);
       return jsonOut({
         ok: true,
@@ -2940,7 +3101,7 @@ function doPost(e) {
   }
 }
 
-function readVisits(visitsSheet, filterUsername) {
+function readVisits(visitsSheet, filterUsername, filterGovernorate) {
   const data = visitsSheet.getDataRange().getValues();
   const formulas = visitsSheet.getDataRange().getFormulas();
   const list = [];
@@ -2949,6 +3110,8 @@ function readVisits(visitsSheet, filterUsername) {
     if (!r[0]) continue;
     const u = String(r[3] || "").trim().toLowerCase();
     if (filterUsername && u !== filterUsername) continue;
+    const rowGov = String(r[18] || "").trim() || DEFAULT_GOVERNORATE;
+    if (filterGovernorate && rowGov !== filterGovernorate) continue;
 
     const inFormula = formulas[i][11] || "";
     const outFormula = formulas[i][13] || "";
@@ -2981,6 +3144,7 @@ function readVisits(visitsSheet, filterUsername) {
       durationMinutes: Math.round(Number(r[14] || 0) * 60),
       status: String(r[15] || "مكتمل"),
       notes: String(r[16] || ""),
+      governorate: rowGov,
       synced: true
     });
   }
@@ -3317,6 +3481,17 @@ function jsonOut(obj) {
       initPeriodDropdown();
       setupAuthUI();
       setupEventListeners();
+      fillGovernorateSelects();
+      const govFilterEl = document.getElementById('managerGovFilter');
+      if (govFilterEl) {
+        govFilterEl.addEventListener('change', (e) => {
+          managerGovFilter = e.target.value || '';
+          applyGovernorateUi();
+          populateManagerTesterFilter();
+          renderTestersList();
+          renderStatsAndRecords();
+        });
+      }
       renderAppState();
       enforceLicenseLock();
       setupArabicValidation();
@@ -3736,7 +3911,10 @@ function jsonOut(obj) {
     }
 
     function saveTesters() { localStorage.setItem(KEY_TESTERS, JSON.stringify(testersList)); }
-    function saveVisits() { localStorage.setItem(KEY_VISITS, JSON.stringify(allVisits)); }
+    function saveVisits() {
+      allVisits.forEach(v => { if (!v.governorate) v.governorate = governorateOfTester(v.testerUsername); });
+      localStorage.setItem(KEY_VISITS, JSON.stringify(allVisits));
+    }
     function saveCustomHolidays() { localStorage.setItem(KEY_CUSTOM_HOLIDAYS, JSON.stringify(customHolidays)); }
     function getBuiltInSheetUrl() {
       const builtIn = String(BUILT_IN_SHEET_URL || '').trim();
@@ -3950,6 +4128,12 @@ function jsonOut(obj) {
       }
 
       const bodyPayload = { ...payload };
+      if (bodyPayload && bodyPayload.tester && typeof bodyPayload.tester === 'object') {
+        bodyPayload.tester = accountForServer(bodyPayload.tester);
+      }
+      if (Array.isArray(bodyPayload.accounts)) {
+        bodyPayload.accounts = bodyPayload.accounts.map(accountForServer);
+      }
       if (currentSession && !bodyPayload.actor) {
         bodyPayload.actor = currentSession.sessionToken
           ? { username: currentSession.username, token: currentSession.sessionToken }
@@ -4298,7 +4482,9 @@ function jsonOut(obj) {
                 passwordHash: pwdHash,
                 fullName: localAcc.fullName,
                 residence: localAcc.residence || 'الإدارة',
-                phone: localAcc.phone || ''
+                phone: localAcc.phone || '',
+                governorate: normalizeGovernorate(localAcc.governorate),
+                isSupervisor: !!localAcc.isSupervisor
               };
               localStorage.setItem(KEY_SESSION, JSON.stringify(currentSession));
               document.getElementById('loginPassword').value = '';
@@ -4340,7 +4526,9 @@ function jsonOut(obj) {
               sessionToken: res.token || '',
               fullName: acc.fullName,
               residence: acc.residence || 'الإدارة',
-              phone: acc.phone || ''
+              phone: acc.phone || '',
+              governorate: normalizeGovernorate(acc.governorate),
+              isSupervisor: String(acc.role || '') === 'supervisor'
             };
             localStorage.setItem(KEY_SESSION, JSON.stringify(currentSession));
             localStorage.setItem(KEY_VERIFIED_SESSION, JSON.stringify({ username: currentSession.username, hash: pwdHash, at: new Date().toISOString() }));
@@ -4549,6 +4737,69 @@ function jsonOut(obj) {
     // =========================================================================
     // RENDER MAIN APPLICATION STATE (Manager, Data Entry, Tester)
     // =========================================================================
+    function fillGovernorateSelects() {
+      const govSel = document.getElementById('newTesterGovernorate');
+      if (govSel && !govSel.dataset.filled) {
+        govSel.innerHTML = GOVERNORATES.map(g => `<option value="${g}">${g}</option>`).join('');
+        govSel.dataset.filled = '1';
+      }
+      const mgrSel = document.getElementById('managerGovFilter');
+      if (mgrSel && !mgrSel.dataset.filled) {
+        mgrSel.innerHTML = '<option value="">🏛️ كل المحافظات</option>' + GOVERNORATES.map(g => `<option value="${g}">${g}</option>`).join('');
+        mgrSel.dataset.filled = '1';
+      }
+      const editSel = document.getElementById('editAccountGovernorate');
+      if (editSel && !editSel.dataset.filled) {
+        editSel.innerHTML = GOVERNORATES.map(g => `<option value="${g}">${g}</option>`).join('');
+        editSel.dataset.filled = '1';
+      }
+    }
+
+    function applyGovernorateUi() {
+      fillGovernorateSelects();
+      const isMgr = !!(currentSession && currentSession.role === 'manager');
+      const row = document.getElementById('govFilterRow');
+      if (row) {
+        row.classList.toggle('hidden', !isMgr);
+        row.classList.toggle('flex', isMgr);
+      }
+      const govSel = document.getElementById('newTesterGovernorate');
+      const hint = document.getElementById('newTesterGovHint');
+      if (govSel) {
+        if (isMgr) {
+          govSel.disabled = false;
+          if (managerGovFilter) govSel.value = managerGovFilter;
+          if (hint) hint.classList.add('hidden');
+        } else {
+          const myG = myGovernorate();
+          if (myG) govSel.value = myG;
+          govSel.disabled = true;
+          if (hint) hint.classList.remove('hidden');
+        }
+      }
+      const roleSel = document.getElementById('newAccountRole');
+      if (roleSel) {
+        const canCreateAccounts = isMgr || !!(currentSession && currentSession.isSupervisor);
+        ['manager', 'supervisor'].forEach(v => {
+          const opt = roleSel.querySelector('option[value="' + v + '"]');
+          if (opt) opt.disabled = !isMgr;
+        });
+        const deOpt = roleSel.querySelector('option[value="data_entry"]');
+        if (deOpt) deOpt.disabled = !canCreateAccounts;
+        if (!isMgr && !canCreateAccounts && roleSel.value !== 'tester') roleSel.value = 'tester';
+        if (!isMgr && canCreateAccounts && (roleSel.value === 'manager' || roleSel.value === 'supervisor')) roleSel.value = 'data_entry';
+      }
+      const editRoleSel = document.getElementById('editRoleSelect');
+      if (editRoleSel) {
+        const sup2 = editRoleSel.querySelector('option[value="supervisor"]');
+        if (sup2) sup2.disabled = !isMgr;
+        const mgr2 = editRoleSel.querySelector('option[value="manager"]');
+        if (mgr2) mgr2.disabled = !isMgr;
+      }
+      const editGov = document.getElementById('editAccountGovernorate');
+      if (editGov) editGov.disabled = !isMgr;
+    }
+
     function renderAppState() {
       const authScreen = document.getElementById('authScreen');
       const mainShell = document.getElementById('mainAppShell');
@@ -4567,6 +4818,7 @@ function jsonOut(obj) {
       applyOrgBranding();
       renderLicenseUI();
       enforceLicenseLock();
+      applyGovernorateUi();
       const roleBadge = document.getElementById('headerRoleBadge');
       const userSub = document.getElementById('headerUserSub');
 
@@ -4585,12 +4837,14 @@ function jsonOut(obj) {
 
       if (currentSession.role === 'manager' || currentSession.role === 'data_entry') {
         const isMgr = currentSession.role === 'manager';
-        const meta = getRoleMeta(currentSession.role);
+        const meta = getRoleMeta(currentSession.role, currentSession.isSupervisor);
         roleBadge.textContent = meta.fullLabel;
         roleBadge.className = isMgr
           ? 'text-[10px] font-black px-2 py-0.5 rounded-full bg-amber-400 text-emerald-950'
-          : 'text-[10px] font-black px-2 py-0.5 rounded-full bg-indigo-200 text-indigo-950';
-        userSub.textContent = isMgr ? '• لوحة المتابعة الشاملة' : '• إدخال ومتابعة أونلاين';
+          : (currentSession.isSupervisor
+            ? 'text-[10px] font-black px-2 py-0.5 rounded-full bg-sky-200 text-sky-950'
+            : 'text-[10px] font-black px-2 py-0.5 rounded-full bg-indigo-200 text-indigo-950');
+        userSub.textContent = isMgr ? '• لوحة المتابعة الشاملة' : (currentSession.isSupervisor ? '• متابعة المحافظة وإدخال أونلاين' : '• إدخال ومتابعة أونلاين');
 
         testerWorkspace.classList.add('hidden');
         dataEntryBar.classList.toggle('hidden', isMgr);
@@ -4999,11 +5253,13 @@ function jsonOut(obj) {
     // MANAGER / PERMITTED DATA ENTRY: ACCOUNTS, ROLES & PERMISSIONS + MANUAL VISIT
     // =========================================================================
     document.getElementById('newAccountRole').addEventListener('change', (e) => {
-      document.getElementById('newAccountPermsBox').classList.toggle('hidden', e.target.value !== 'data_entry');
+      const v = e.target.value;
+      document.getElementById('newAccountPermsBox').classList.toggle('hidden', !(v === 'data_entry' || v === 'supervisor'));
     });
 
     document.getElementById('editRoleSelect').addEventListener('change', (e) => {
-      document.getElementById('editRolePermsBox').classList.toggle('hidden', e.target.value !== 'data_entry');
+      const v = e.target.value;
+      document.getElementById('editRolePermsBox').classList.toggle('hidden', !(v === 'data_entry' || v === 'supervisor'));
     });
 
     document.getElementById('createTesterForm').addEventListener('submit', async (e) => {
@@ -5013,9 +5269,14 @@ function jsonOut(obj) {
       const username = document.getElementById('newTesterUsername').value.trim().toLowerCase();
       const password = document.getElementById('newTesterPassword').value.trim();
       const phone = document.getElementById('newTesterPhone').value.trim();
-      const chosenRole = currentSession && currentSession.role === 'manager'
-        ? normalizeRole(document.getElementById('newAccountRole').value)
-        : 'tester';
+      const rolePick = document.getElementById('newAccountRole').value;
+      const amManager = !!(currentSession && currentSession.role === 'manager');
+      const amSupervisor = !!(currentSession && currentSession.isSupervisor);
+      let chosenRole = 'tester';
+      if (amManager) chosenRole = normalizeRole(rolePick);
+      else if (amSupervisor && rolePick === 'data_entry') chosenRole = 'data_entry';
+      const makeSupervisor = amManager && rolePick === 'supervisor';
+      const govPick = normalizeGovernorate((document.getElementById('newTesterGovernorate') || {}).value || (amManager ? managerGovFilter : myGovernorate()));
 
       if (!fullName || !residence || !username || password.length < 4) {
         showToast('أكمل البيانات المطلوبة (كلمة المرور 4 أحرف على الأقل)', 'error');
@@ -5051,7 +5312,9 @@ function jsonOut(obj) {
         role: chosenRole,
         permissions,
         active: true,
-        createdAt: new Date().toISOString()
+        createdAt: new Date().toISOString(),
+        governorate: govPick,
+        isSupervisor: makeSupervisor
       };
 
       const btn = document.getElementById('createTesterSubmitBtn');
@@ -5072,6 +5335,7 @@ function jsonOut(obj) {
         document.getElementById('createTesterForm').reset();
         document.getElementById('newAccountRole').value = 'tester';
         document.getElementById('newAccountPermsBox').classList.add('hidden');
+        applyGovernorateUi();
         renderTestersList();
         populateManagerTesterFilter();
         showToast(`تم إنشاء حساب (${fullName}) بدور (${getRoleMeta(chosenRole).label}) بنجاح`, 'success');
@@ -5099,7 +5363,10 @@ function jsonOut(obj) {
     function renderTestersList() {
       const container = document.getElementById('testersListContainer');
       const isMgr = currentSession && currentSession.role === 'manager';
-      const visibleAccounts = isMgr ? testersList : testersList.filter(t => normalizeRole(t.role) === 'tester');
+      const canSeeAllAccounts = isMgr || !!(currentSession && currentSession.isSupervisor);
+      const visibleAccounts = testersList
+        .filter(inGovernorateScope)
+        .filter(t => canSeeAllAccounts || normalizeRole(t.role) === 'tester');
 
       document.getElementById('testersCountBadge').textContent = `${visibleAccounts.length} ${arPlural(visibleAccounts.length,'حساب','حسابان','حسابات','حساباً')}`;
       container.innerHTML = '';
@@ -5111,7 +5378,7 @@ function jsonOut(obj) {
 
       visibleAccounts.forEach(t => {
         const role = normalizeRole(t.role);
-        const meta = getRoleMeta(role);
+        const meta = getRoleMeta(role, t.isSupervisor);
         const div = document.createElement('div');
         div.className = 'p-3.5 flex flex-col gap-2 bg-white hover:bg-slate-50';
         div.innerHTML = `
@@ -5120,6 +5387,7 @@ function jsonOut(obj) {
               <div class="flex items-center flex-wrap gap-1.5">
                 <span class="font-bold text-sm text-slate-900">${escapeHtml(t.fullName)}</span>
                 <span class="text-[10px] font-black px-2 py-0.5 rounded-full border ${meta.badgeClass}">${meta.label}</span>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200">🏛️ ${escapeHtml(normalizeGovernorate(t.governorate))}</span>
                 <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${t.active ? 'bg-emerald-100 text-emerald-800' : 'bg-red-100 text-red-700'}">
                   ${t.active ? 'مفعل ✅' : 'معلق ⛔'}
                 </span>
@@ -5176,8 +5444,13 @@ function jsonOut(obj) {
           editRoleBtn.addEventListener('click', () => {
             document.getElementById('editRoleTargetUsername').value = t.username;
             document.getElementById('editRoleTargetName').textContent = `${t.fullName} (${t.username})`;
-            const curRole = normalizeRole(t.role);
+            const curRole = t.isSupervisor ? 'supervisor' : normalizeRole(t.role);
             document.getElementById('editRoleSelect').value = curRole;
+            const editGovSel = document.getElementById('editAccountGovernorate');
+            if (editGovSel) {
+              editGovSel.value = normalizeGovernorate(t.governorate);
+              editGovSel.disabled = !(currentSession && currentSession.role === 'manager');
+            }
             document.getElementById('editRolePermsBox').classList.toggle('hidden', curRole !== 'data_entry');
             const p = normalizePermissions('data_entry', t.permissions);
             document.getElementById('editPermViewAll').checked = p.canViewAll;
@@ -5239,7 +5512,8 @@ function jsonOut(obj) {
       const t = testersList.find(item => item.username.toLowerCase() === targetUser.toLowerCase());
       if (!t) return;
 
-      const newRole = normalizeRole(document.getElementById('editRoleSelect').value);
+      const rolePicked = document.getElementById('editRoleSelect').value;
+      const newRole = normalizeRole(rolePicked);
       let newPerms = {};
       if (newRole === 'data_entry') {
         newPerms = normalizePermissions('data_entry', {
@@ -5256,6 +5530,11 @@ function jsonOut(obj) {
 
       t.role = newRole;
       t.permissions = newPerms;
+      t.isSupervisor = rolePicked === 'supervisor';
+      const editGovEl = document.getElementById('editAccountGovernorate');
+      if (editGovEl && currentSession && currentSession.role === 'manager') {
+        t.governorate = normalizeGovernorate(editGovEl.value);
+      }
       saveTesters();
       if (getSheetUrl()) {
         await callSheetApi({ action: 'upsert_tester', tester: t }).catch(() => {});
@@ -5499,8 +5778,8 @@ function jsonOut(obj) {
       const sel = document.getElementById('managerTesterFilter');
       sel.innerHTML = '<option value="ALL">👥 جميع المختبرين</option>';
       const seen = new Map();
-      testersList.filter(t => normalizeRole(t.role) === 'tester').forEach(t => seen.set(t.username.toLowerCase(), t.fullName));
-      allVisits.forEach(v => {
+      testersList.filter(t => normalizeRole(t.role) === 'tester').filter(inGovernorateScope).forEach(t => seen.set(t.username.toLowerCase(), t.fullName));
+      allVisits.filter(inGovernorateScope).forEach(v => {
         if (v.testerUsername && !seen.has(v.testerUsername.toLowerCase())) {
           seen.set(v.testerUsername.toLowerCase(), v.testerName || v.testerUsername);
         }
@@ -5805,7 +6084,9 @@ function jsonOut(obj) {
           role,
           permissions: normalizePermissions(role, ct.permissions),
           active: ct.active !== false,
-          createdAt: ct.createdAt || new Date().toISOString()
+          createdAt: ct.createdAt || new Date().toISOString(),
+          governorate: normalizeGovernorate(ct.governorate),
+          isSupervisor: String(ct.role || '') === 'supervisor'
         });
       });
 
@@ -6112,7 +6393,7 @@ function jsonOut(obj) {
     // FILTERING & RENDERING RECORDS + STATS
     // =========================================================================
     function getFilteredVisits() {
-      let filtered = [...allVisits];
+      let filtered = [...allVisits].filter(inGovernorateScope);
 
       if (currentSession && currentSession.role === 'tester') {
         filtered = filtered.filter(v => (v.testerUsername || '').toLowerCase() === currentSession.username.toLowerCase());
@@ -6176,7 +6457,7 @@ function jsonOut(obj) {
     }
 
     function getVisitsForPeriodAndEmployee(periodKey, empUsername = null) {
-      let list = [...allVisits];
+      let list = [...allVisits].filter(inGovernorateScope);
       if (empUsername) {
         list = list.filter(v => (v.testerUsername || '').toLowerCase() === empUsername.toLowerCase());
       }
@@ -6200,12 +6481,13 @@ function jsonOut(obj) {
 
     function getAllKnownEmployeesList() {
       const map = new Map();
-      testersList.filter(t => normalizeRole(t.role) === 'tester').forEach(t => {
+      testersList.filter(t => normalizeRole(t.role) === 'tester').filter(inGovernorateScope).forEach(t => {
         const u = t.username.toLowerCase();
         map.set(u, {
           username: u,
           fullName: t.fullName || u,
           residence: t.residence || '—',
+          governorate: normalizeGovernorate(t.governorate),
           active: t.active !== false
         });
       });
