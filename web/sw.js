@@ -1,4 +1,4 @@
-const CACHE_NAME = 'raihanat-web-v1';
+const CACHE_NAME = 'raihanat-web-v2-supabase';
 const STATIC_ASSETS = [
   './manifest.json',
   './raihanat-logo.png',
