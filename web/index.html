@@ -146,7 +146,7 @@
           <img id="authLogoImg" src="raihanat-logo.png" alt="شعار المؤسسة" draggable="false" class="w-full h-full object-contain rounded-xl pointer-events-none" onerror="this.src='icon-192.png';">
         </div>
         <h2 id="authOrgTitle" class="text-xl font-black text-amber-300 tracking-wide">مختبري مؤسسة ريحانة المدينة</h2>
-        <p id="loginVersionLine" class="text-[10px] text-emerald-100/80 mt-1">الإصدار <span id="loginVersionValue">1.6</span></p>
+        <p id="loginVersionLine" class="text-[10px] text-emerald-100/80 mt-1">الإصدار <span id="loginVersionValue">1.7</span></p>
         <p id="authOrgSubtitle" class="text-xs text-emerald-100 mt-1 opacity-90">عطاء مستمر • متابعة الحركات وساعات العمل بالعنوان العربي وجوجل شيت</p>
       </div>
 
@@ -1610,8 +1610,8 @@
     const KEY_LOCAL_ISSUED_KEYS = 'raihanat_local_issued_keys';
     const KEY_LAST_BACKUP = 'raihanat_last_backup_at';
     const KEY_VERIFIED_SESSION = 'raihanat_verified_session';
-    const APP_VERSION_NAME = '1.6';
-    const APP_VERSION_CODE = 7;
+    const APP_VERSION_NAME = '1.7';
+    const APP_VERSION_CODE = 8;
     const BUILT_IN_SHEET_URL = 'https://script.google.com/macros/s/AKfycbz22vNRG3Xq0uisjCftjeMb2WXqquBYiQ1YXmnmQlEBSfFF4AHLgN3QPA4iRY7ncZJ2Hg/exec';
     const APP_UPDATE_URL = 'https://ametube02-beep.github.io/exam-committee-app/version.json';
     const APP_DOWNLOAD_URL = 'https://ametube02-beep.github.io/exam-committee-app/exam-committee.apk';
@@ -3910,18 +3910,41 @@ function jsonOut(obj) {
           : { username: currentSession.username, passwordHash: currentSession.passwordHash || '' };
       }
 
-      const resp = await fetch(url, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(bodyPayload)
-      });
+      const bodyText = JSON.stringify(bodyPayload);
+      let text = '';
+      let bridgeErr = '';
+      const hasBridge = !!(window.AndroidBridge && typeof window.AndroidBridge.httpPost === 'function');
+      if (hasBridge) {
+        try {
+          text = String(window.AndroidBridge.httpPost(url, bodyText) || '');
+        } catch (e) {
+          bridgeErr = (e && e.message) ? e.message : 'فشل الاتصال الداخلي';
+        }
+      } else {
+        const resp = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: bodyText
+        });
+        text = await resp.text();
+      }
 
-      const text = await resp.text();
+      if (bridgeErr) {
+        throw new Error('تعذر الاتصال بشيت الإدارة: ' + bridgeErr + ' — الرابط: ' + url);
+      }
+      try {
+        const probe = JSON.parse(text);
+        if (probe && probe.__bridgeError) {
+          throw new Error('تعذر الاتصال بشيت الإدارة: ' + probe.__bridgeError + ' — الرابط: ' + url);
+        }
+      } catch (e) {
+        if (e && String(e.message || '').indexOf('تعذر الاتصال') === 0) throw e;
+      }
       let data;
       try {
         data = JSON.parse(text);
       } catch (e) {
-        throw new Error('استجابة غير متوقعة من رابط شيت جوجل. تأكد من نشر Apps Script بصلاحية Anyone.');
+        throw new Error('استجابة غير متوقعة من شيت الإدارة (أول 120 حرف: ' + String(text || '').slice(0, 120).replace(/\s+/g, ' ') + ') — الرابط: ' + url);
       }
       if (data && data.sheetUrl && safeHttpsUrl(data.sheetUrl)) {
         localStorage.setItem(KEY_SHEET_VIEW_URL, safeHttpsUrl(data.sheetUrl));
@@ -6923,8 +6946,13 @@ function jsonOut(obj) {
     }
 
     function setupEventListeners() {
-      if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      // Service workers are intentionally disabled: a stale SW cache can serve an old page or break requests.
+      if ('serviceWorker' in navigator) {
+        try {
+          navigator.serviceWorker.getRegistrations()
+            .then(function (rs) { rs.forEach(function (r) { r.unregister().catch(function () {}); }); })
+            .catch(function () {});
+        } catch (e) {}
       }
       document.addEventListener('visibilitychange', () => {
         if (document.hidden || !currentSession || !getSheetUrl()) return;
