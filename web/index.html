@@ -146,7 +146,7 @@
           <img id="authLogoImg" src="raihanat-logo.png" alt="شعار المؤسسة" draggable="false" class="w-full h-full object-contain rounded-xl pointer-events-none" onerror="this.src='icon-192.png';">
         </div>
         <h2 id="authOrgTitle" class="text-xl font-black text-amber-300 tracking-wide">مختبري مؤسسة ريحانة المدينة</h2>
-        <p id="loginVersionLine" class="text-[10px] text-emerald-100/80 mt-1">الإصدار <span id="loginVersionValue">2.1</span></p>
+        <p id="loginVersionLine" class="text-[10px] text-emerald-100/80 mt-1">الإصدار <span id="loginVersionValue">2.2</span></p>
         <p id="authOrgSubtitle" class="text-xs text-emerald-100 mt-1 opacity-90">عطاء مستمر • متابعة الحركات وساعات العمل بالعنوان العربي وجوجل شيت</p>
       </div>
 
@@ -240,6 +240,15 @@
               </a>
             </div>
           </div>
+        </div>
+
+        <div id="browserInstallBox" class="hidden bg-emerald-50 border border-emerald-200 rounded-xl p-3 text-center text-[11px] text-emerald-900 leading-relaxed space-y-2">
+          <div class="font-black">📱 إنت فاتح النسخة دي من المتصفح</div>
+          <a id="apkDownloadBtn" href="https://ametube02-beep.github.io/exam-committee-app/exam-committee-1.7.apk" download
+            class="w-full min-h-[48px] rounded-xl bg-emerald-700 text-white font-black flex items-center justify-center gap-2 hover:bg-emerald-800 active:scale-[0.98] transition">
+            <span>⬇️</span><span>حمّل التطبيق على الموبايل من هنا</span>
+          </a>
+          <div class="text-[10px] text-emerald-800">أو كمّل من المتصفح زي ما إنت — كل حاجة شغالة.</div>
         </div>
       </form>
     </div>
@@ -1700,8 +1709,8 @@
     const KEY_LOCAL_ISSUED_KEYS = 'raihanat_local_issued_keys';
     const KEY_LAST_BACKUP = 'raihanat_last_backup_at';
     const KEY_VERIFIED_SESSION = 'raihanat_verified_session';
-    const APP_VERSION_NAME = '2.1';
-    const APP_VERSION_CODE = 12;
+    const APP_VERSION_NAME = '2.2';
+    const APP_VERSION_CODE = 13;
     const BUILT_IN_SHEET_URL = 'https://script.google.com/macros/s/AKfycbz22vNRG3Xq0uisjCftjeMb2WXqquBYiQ1YXmnmQlEBSfFF4AHLgN3QPA4iRY7ncZJ2Hg/exec';
     const APP_UPDATE_URL = 'https://ametube02-beep.github.io/exam-committee-app/version.json';
     const APP_DOWNLOAD_URL = 'https://ametube02-beep.github.io/exam-committee-app/exam-committee.apk';
@@ -4807,6 +4816,11 @@ if (typeof module !== "undefined" && module.exports) module.exports = Activation
     }
 
     function setupAuthUI() {
+      const installBox = document.getElementById('browserInstallBox');
+      if (installBox) {
+        const inApp = !!(window.AndroidBridge && typeof window.AndroidBridge === 'object');
+        installBox.classList.toggle('hidden', inApp);
+      }
       const savedUrl = getSheetUrl();
       if (savedUrl) {
         document.getElementById('loginSheetUrl').value = savedUrl;
