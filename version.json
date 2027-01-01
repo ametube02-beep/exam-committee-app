@@ -1,10 +1,1 @@
-{
-  "versionCode": 7,
-  "versionName": "1.6",
-  "shellVersionCode": 7,
-  "shellVersionName": "1.6",
-  "apkUrl": "https://ametube02-beep.github.io/exam-committee-app/exam-committee-1.6.apk",
-  "apkSize": 16537403,
-  "apkSha256": "c3313d755b24dc1362bb257cef0018a69edb40b8de440b7a53281e7d71084624",
-  "notes": "التطبيق بقى بيفتح النسخة الحية دايمًا (من غير نسخة متزرعة ولا كاش قديم)، وزرار عين لإظهار كلمة المرور، وزوم وتمرير تلقائي للخانة مع الكيبورد."
-}
+
