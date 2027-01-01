@@ -146,7 +146,7 @@
           <img id="authLogoImg" src="raihanat-logo.png" alt="شعار المؤسسة" draggable="false" class="w-full h-full object-contain rounded-xl pointer-events-none" onerror="this.src='icon-192.png';">
         </div>
         <h2 id="authOrgTitle" class="text-xl font-black text-amber-300 tracking-wide">مختبري مؤسسة ريحانة المدينة</h2>
-        <p id="loginVersionLine" class="text-[10px] text-emerald-100/80 mt-1">الإصدار <span id="loginVersionValue">1.7</span></p>
+        <p id="loginVersionLine" class="text-[10px] text-emerald-100/80 mt-1">الإصدار <span id="loginVersionValue">1.8</span></p>
         <p id="authOrgSubtitle" class="text-xs text-emerald-100 mt-1 opacity-90">عطاء مستمر • متابعة الحركات وساعات العمل بالعنوان العربي وجوجل شيت</p>
       </div>
 
@@ -1600,7 +1600,9 @@
     const KEY_TESTERS = 'raihanat_testers_list';
     const KEY_VISITS = 'raihanat_visits_list';
     const KEY_SESSION = 'raihanat_current_session';
-    const KEY_SHEET_URL = 'raihanat_sheet_script_url';
+    const KEY_SHEET_URL = 'raihanat_sheet_url_v2';
+    const KEY_SHEET_URL_OLD = 'raihanat_sheet_script_url';
+    const KEY_SHEET_URL_VERIFIED = 'raihanat_sheet_url_verified';
     const KEY_SHEET_VIEW_URL = 'raihanat_sheet_view_url';
     const KEY_SHEET_OWNER_EMAIL = 'raihanat_sheet_owner_email';
     const KEY_ACTIVE_VISIT = 'raihanat_active_visit';
@@ -1610,8 +1612,8 @@
     const KEY_LOCAL_ISSUED_KEYS = 'raihanat_local_issued_keys';
     const KEY_LAST_BACKUP = 'raihanat_last_backup_at';
     const KEY_VERIFIED_SESSION = 'raihanat_verified_session';
-    const APP_VERSION_NAME = '1.7';
-    const APP_VERSION_CODE = 8;
+    const APP_VERSION_NAME = '1.8';
+    const APP_VERSION_CODE = 9;
     const BUILT_IN_SHEET_URL = 'https://script.google.com/macros/s/AKfycbz22vNRG3Xq0uisjCftjeMb2WXqquBYiQ1YXmnmQlEBSfFF4AHLgN3QPA4iRY7ncZJ2Hg/exec';
     const APP_UPDATE_URL = 'https://ametube02-beep.github.io/exam-committee-app/version.json';
     const APP_DOWNLOAD_URL = 'https://ametube02-beep.github.io/exam-committee-app/exam-committee.apk';
@@ -3279,6 +3281,9 @@ function jsonOut(obj) {
       checkForUpdates(true);
     });
 
+    // Drop any sheet link saved by older builds: it was never verified and can point at a dead deployment.
+    try { localStorage.removeItem(KEY_SHEET_URL_OLD); } catch (e) {}
+
     window.addEventListener('DOMContentLoaded', () => {
       loadLocalState();
       applyOrgBranding();
@@ -3707,11 +3712,26 @@ function jsonOut(obj) {
     function saveTesters() { localStorage.setItem(KEY_TESTERS, JSON.stringify(testersList)); }
     function saveVisits() { localStorage.setItem(KEY_VISITS, JSON.stringify(allVisits)); }
     function saveCustomHolidays() { localStorage.setItem(KEY_CUSTOM_HOLIDAYS, JSON.stringify(customHolidays)); }
-    function getSheetUrl() {
-      const saved = (localStorage.getItem(KEY_SHEET_URL) || '').trim();
-      if (saved) return saved;
+    function getBuiltInSheetUrl() {
       const builtIn = String(BUILT_IN_SHEET_URL || '').trim();
       return /^https:\/\/script\.google\.com\//.test(builtIn) ? builtIn : '';
+    }
+
+    function saveVerifiedSheetUrl(url) {
+      const clean = String(url || '').trim();
+      if (!/^https:\/\/script\.google\.com\//.test(clean)) return;
+      localStorage.setItem(KEY_SHEET_URL, clean);
+      localStorage.setItem(KEY_SHEET_URL_VERIFIED, clean);
+    }
+
+    function getSheetUrl() {
+      const saved = (localStorage.getItem(KEY_SHEET_URL) || '').trim();
+      const verified = (localStorage.getItem(KEY_SHEET_URL_VERIFIED) || '').trim();
+      const builtIn = getBuiltInSheetUrl();
+      // A saved link is only trusted if it was proven working by a real ping.
+      if (saved && saved === verified && /^https:\/\/script\.google\.com\//.test(saved)) return saved;
+      if (saved && saved !== verified) localStorage.removeItem(KEY_SHEET_URL);
+      return builtIn;
     }
 
     // =========================================================================
@@ -4269,7 +4289,7 @@ function jsonOut(obj) {
             const role = normalizeRole(acc.role);
             const perms = normalizePermissions(role, acc.permissions);
 
-            localStorage.setItem(KEY_SHEET_URL, targetSheetUrl);
+            saveVerifiedSheetUrl(targetSheetUrl);
             if (Array.isArray(res.holidays)) {
               customHolidays = res.holidays;
               saveCustomHolidays();
@@ -5672,7 +5692,7 @@ function jsonOut(obj) {
           }
         }
 
-        localStorage.setItem(KEY_SHEET_URL, newUrl);
+        saveVerifiedSheetUrl(newUrl);
         if (pingRes.sheetUrl && safeHttpsUrl(pingRes.sheetUrl)) {
           localStorage.setItem(KEY_SHEET_VIEW_URL, safeHttpsUrl(pingRes.sheetUrl));
         }
@@ -5707,7 +5727,7 @@ function jsonOut(obj) {
       try {
         const res = await callSheetApi({ action: 'ping' }, url);
         if (res && res.ok) {
-          localStorage.setItem(KEY_SHEET_URL, url);
+          saveVerifiedSheetUrl(url);
           await callSheetApi({
             action: 'sync_all_bundle',
             manager: managerAccount,
