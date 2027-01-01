@@ -146,7 +146,7 @@
           <img id="authLogoImg" src="raihanat-logo.png" alt="شعار المؤسسة" draggable="false" class="w-full h-full object-contain rounded-xl pointer-events-none" onerror="this.src='icon-192.png';">
         </div>
         <h2 id="authOrgTitle" class="text-xl font-black text-amber-300 tracking-wide">مختبري مؤسسة ريحانة المدينة</h2>
-        <p id="loginVersionLine" class="text-[10px] text-emerald-100/80 mt-1">الإصدار <span id="loginVersionValue">1.8</span></p>
+        <p id="loginVersionLine" class="text-[10px] text-emerald-100/80 mt-1">الإصدار <span id="loginVersionValue">1.9</span></p>
         <p id="authOrgSubtitle" class="text-xs text-emerald-100 mt-1 opacity-90">عطاء مستمر • متابعة الحركات وساعات العمل بالعنوان العربي وجوجل شيت</p>
       </div>
 
@@ -213,33 +213,7 @@
 
         <div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-center text-[11px] text-slate-600 leading-relaxed">
           ليس لديك حساب مفعّل أو نسيت كلمة المرور؟<br>
-          <button type="button" id="openContactOptionsBtn" aria-haspopup="dialog" aria-controls="contactOptionsModal"
-            onclick="document.getElementById('contactOptionsModal').classList.remove('hidden')"
-            class="text-emerald-800 font-black underline underline-offset-2 decoration-emerald-300 hover:text-emerald-900 active:scale-[0.98] transition">
-            تواصل مع مدخل البيانات أو الإدارة
-          </button>
-          <div id="contactOptionsModal" class="fixed inset-0 z-[90] bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 hidden" role="dialog" aria-modal="true" aria-labelledby="contactOptionsTitle"
-            onclick="if (event.target === this) this.classList.add('hidden')">
-            <div class="bg-white rounded-3xl max-w-sm w-full p-5 shadow-2xl border border-slate-200 space-y-4">
-              <div class="flex items-start justify-between gap-3">
-                <div class="text-right">
-                  <h2 id="contactOptionsTitle" class="text-base font-black text-slate-900">تواصل مع مدخل البيانات أو الإدارة</h2>
-                  <p class="text-xs text-slate-600 mt-1">اختار طريقة التواصل على الرقم 01030407763</p>
-                </div>
-                <button type="button" aria-label="إغلاق" onclick="document.getElementById('contactOptionsModal').classList.add('hidden')"
-                  class="w-9 h-9 rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 font-bold">✕</button>
-              </div>
-              <a href="https://wa.me/201030407763" target="_blank" rel="noopener noreferrer"
-                onclick="if (window.AndroidBridge) { window.location.href = 'whatsapp://send?phone=201030407763'; return false; }"
-                class="w-full min-h-[52px] rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-black flex items-center justify-center gap-2 shadow-md transition">
-                <span>💬</span><span>واتساب</span>
-              </a>
-              <a href="tel:01030407763"
-                class="w-full min-h-[52px] rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-900 font-black flex items-center justify-center gap-2 transition">
-                <span>📞</span><span>اتصال</span><span dir="ltr">01030407763</span>
-              </a>
-            </div>
-          </div>
+          <b class="text-emerald-800">تواصل مع مدخل البيانات أو الإدارة لتفعيل حسابك.</b>
         </div>
       </form>
     </div>
@@ -1638,8 +1612,8 @@
     const KEY_LOCAL_ISSUED_KEYS = 'raihanat_local_issued_keys';
     const KEY_LAST_BACKUP = 'raihanat_last_backup_at';
     const KEY_VERIFIED_SESSION = 'raihanat_verified_session';
-    const APP_VERSION_NAME = '1.8';
-    const APP_VERSION_CODE = 9;
+    const APP_VERSION_NAME = '1.9';
+    const APP_VERSION_CODE = 10;
     const BUILT_IN_SHEET_URL = 'https://script.google.com/macros/s/AKfycbz22vNRG3Xq0uisjCftjeMb2WXqquBYiQ1YXmnmQlEBSfFF4AHLgN3QPA4iRY7ncZJ2Hg/exec';
     const APP_UPDATE_URL = 'https://ametube02-beep.github.io/exam-committee-app/version.json';
     const APP_DOWNLOAD_URL = 'https://ametube02-beep.github.io/exam-committee-app/exam-committee.apk';
@@ -3967,11 +3941,19 @@ function jsonOut(obj) {
           bridgeErr = (e && e.message) ? e.message : 'فشل الاتصال الداخلي';
         }
       } else {
-        const resp = await fetch(url, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: bodyText
-        });
+        const ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+        const timer = ctrl ? setTimeout(() => { try { ctrl.abort(); } catch (e) {} }, 25000) : null;
+        let resp;
+        try {
+          resp = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: bodyText,
+            signal: ctrl ? ctrl.signal : undefined
+          });
+        } finally {
+          if (timer) clearTimeout(timer);
+        }
         text = await resp.text();
       }
 
@@ -4785,18 +4767,8 @@ function jsonOut(obj) {
           createdAt: now.getTime()
         };
 
-        // Push immediately to Manager's Google Sheet so arrival appears instantaneously
-        if (getSheetUrl()) {
-          try {
-            const res = await callSheetApi({ action: 'save_visit', visit: activeVisit });
-            if (res && res.ok) {
-              activeVisit.synced = true;
-              if (res.checkInLocationName) activeVisit.checkInLocationName = res.checkInLocationName;
-            }
-          } catch (_) {}
-        }
-
         localStorage.setItem(KEY_ACTIVE_VISIT, JSON.stringify(activeVisit));
+        markLocalWrite(activeVisit.id);
         const existingIdx = allVisits.findIndex(v => v.id === activeVisit.id);
         if (existingIdx >= 0) allVisits[existingIdx] = { ...activeVisit };
         else allVisits.unshift({ ...activeVisit });
@@ -4809,12 +4781,21 @@ function jsonOut(obj) {
         renderStatsAndRecords();
 
         const locLabel = getDisplayLocationName(activeVisit.checkInLocationName, destination);
-        if (activeVisit.synced) {
-          showToast(`تم تسجيل الوصول (${locLabel}) وإرساله لحظياً للشيت!`, 'success');
-        } else if (getSheetUrl()) {
-          showToast(`تم تسجيل الوصول (${locLabel}) محلياً — سيُرفع للشيت فوراً عند عودة الشبكة`, 'warning');
-        } else {
-          showToast(`تم تسجيل الوصول (${locLabel}) بنجاح!`, 'success');
+        showToast(`تم تسجيل الوصول (${locLabel}) بنجاح!`, 'success');
+        if (getSheetUrl()) {
+          const visitSnapshot = { ...activeVisit };
+          callSheetApi({ action: 'save_visit', visit: visitSnapshot }).then(res => {
+            if (res && res.ok) {
+              const item = allVisits.find(v => v.id === visitSnapshot.id);
+              if (item) { item.synced = true; saveVisits(); }
+              if (activeVisit && activeVisit.id === visitSnapshot.id) {
+                activeVisit.synced = true;
+                if (res.checkInLocationName) activeVisit.checkInLocationName = res.checkInLocationName;
+                localStorage.setItem(KEY_ACTIVE_VISIT, JSON.stringify(activeVisit));
+                renderActiveVisitState();
+              }
+            }
+          }).catch(() => {});
         }
       } catch (err) {
         showToast(err.message || 'تعذر تسجيل الموقع', 'error');
@@ -4847,6 +4828,7 @@ function jsonOut(obj) {
           localStorage.removeItem(KEY_ACTIVE_VISIT);
           if (canceledId) {
             allVisits = allVisits.filter(v => v.id !== canceledId);
+            markLocalDelete(canceledId);
             saveVisits();
             if (getSheetUrl()) {
               callSheetApi({ action: 'delete_visit', visitId: canceledId }).catch(() => {});
@@ -4912,20 +4894,7 @@ function jsonOut(obj) {
           createdAt: now.getTime()
         };
 
-        // Sync immediately to Manager's Google Sheet (master + tester tab)
-        if (getSheetUrl()) {
-          try {
-            const res = await callSheetApi({ action: 'save_visit', visit: completedVisit });
-            if (res && res.ok) {
-              completedVisit.synced = true;
-              if (res.checkInLocationName) completedVisit.checkInLocationName = res.checkInLocationName;
-              if (res.checkOutLocationName) completedVisit.checkOutLocationName = res.checkOutLocationName;
-            }
-          } catch (syncErr) {
-            console.warn('Offline or sheet sync failed, queued locally', syncErr);
-          }
-        }
-
+        markLocalWrite(completedVisit.id);
         const existingIdx = allVisits.findIndex(v => v.id === completedVisit.id);
         if (existingIdx >= 0) allVisits[existingIdx] = completedVisit;
         else allVisits.unshift(completedVisit);
@@ -4942,12 +4911,18 @@ function jsonOut(obj) {
         initPeriodDropdown();
         renderStatsAndRecords();
 
-        if (completedVisit.synced) {
-          showToast(`تم تسجيل الانصراف (${formatDurationArabic(durationMinutes)}) وإرساله لحظياً لشيت المدير!`, 'success');
-        } else if (getSheetUrl()) {
-          showToast('تم الحفظ محلياً (سيتم الرفع للشيت تلقائياً عند توفر الإنترنت)', 'warning');
-        } else {
-          showToast(`تم تسجيل الانصراف وحساب ${formatDurationArabic(durationMinutes)} بنجاح!`, 'success');
+        showToast(`تم تسجيل الانصراف وحساب ${formatDurationArabic(durationMinutes)} بنجاح!`, 'success');
+        if (getSheetUrl()) {
+          const snap = { ...completedVisit };
+          callSheetApi({ action: 'save_visit', visit: snap }).then(res => {
+            const item = allVisits.find(v => v.id === snap.id);
+            if (res && res.ok && item) {
+              item.synced = true;
+              if (res.checkInLocationName) item.checkInLocationName = res.checkInLocationName;
+              if (res.checkOutLocationName) item.checkOutLocationName = res.checkOutLocationName;
+              saveVisits();
+            }
+          }).catch(() => {});
         }
       } catch (err) {
         showToast(err.message || 'تعذر تسجيل موقع الانصراف', 'error');
@@ -5407,19 +5382,21 @@ function jsonOut(obj) {
       const btn = document.getElementById('manualVisitSubmitBtn');
       btn.disabled = true;
 
-      try {
-        if (getSheetUrl()) {
-          const res = await callSheetApi({ action: 'save_visit', visit: newVisit }).catch(() => null);
-          if (res && res.ok) newVisit.synced = true;
-        }
-        allVisits.unshift(newVisit);
-        saveVisits();
-        document.getElementById('manualVisitForm').reset();
-        document.getElementById('manualVisitModal').classList.add('hidden');
-        initPeriodDropdown();
-        renderStatsAndRecords();
-        showToast(newVisit.synced ? 'تم حفظ الحركة وإضافتها في صفحة المختبر بالشيت!' : 'تم حفظ الحركة محلياً', 'success');
-      } finally {
+      allVisits.unshift(newVisit);
+      markLocalWrite(newVisit.id);
+      saveVisits();
+      document.getElementById('manualVisitForm').reset();
+      document.getElementById('manualVisitModal').classList.add('hidden');
+      initPeriodDropdown();
+      renderStatsAndRecords();
+      showToast('تم حفظ الحركة', 'success');
+
+      if (getSheetUrl()) {
+        callSheetApi({ action: 'save_visit', visit: newVisit }).then(res => {
+          const item = allVisits.find(v => v.id === newVisit.id);
+          if (res && res.ok && item) { item.synced = true; saveVisits(); }
+        }).catch(() => {}).finally(() => { btn.disabled = false; });
+      } else {
         btn.disabled = false;
       }
     });
@@ -5840,6 +5817,7 @@ function jsonOut(obj) {
 
     async function refreshAllFromSheet(silent = false) {
       if (!getSheetUrl() || isCloudSyncing) return;
+      if (silent && Date.now() < (window.__suppressSyncUntil || 0)) return;
       isCloudSyncing = true;
       if (!silent) showToast('جاري سحب أحدث حركات المختبرين من شيت جوجل...', 'warning');
       try {
@@ -5928,14 +5906,42 @@ function jsonOut(obj) {
       return out;
     }
 
+    // Local writes win over cloud reads for a while, so a slow sheet write or an
+    // in-flight poll can never revert what the user just did on screen.
+    const LOCAL_GUARD_MS = 180000;
+    window.__localGuard = window.__localGuard || {};
+    window.__deletedIds = window.__deletedIds || {};
+
+    function markLocalWrite(id) {
+      if (!id) return;
+      window.__localGuard[id] = Date.now() + LOCAL_GUARD_MS;
+      window.__suppressSyncUntil = Date.now() + 15000;
+    }
+    function markLocalDelete(id) {
+      if (!id) return;
+      window.__deletedIds[id] = Date.now() + LOCAL_GUARD_MS;
+      window.__suppressSyncUntil = Date.now() + 15000;
+    }
+
     function mergeVisitsFromCloud(cloudVisits, scopeUsername) {
-      cloudVisits = (cloudVisits || []).map(normalizeCloudVisit);
+      const nowTs = Date.now();
+      const localById = new Map(allVisits.map(v => [v.id, v]));
+      cloudVisits = (cloudVisits || [])
+        .map(normalizeCloudVisit)
+        .filter(v => !(window.__deletedIds[v.id] && window.__deletedIds[v.id] > nowTs));
       const unsyncedLocal = allVisits.filter(v => !v.synced);
       const otherUsersLocal = scopeUsername
         ? allVisits.filter(v => v.testerUsername.toLowerCase() !== scopeUsername.toLowerCase())
         : [];
       const mergedMap = new Map();
-      cloudVisits.forEach(v => mergedMap.set(v.id, v));
+      cloudVisits.forEach(v => {
+        const guard = window.__localGuard[v.id];
+        if (guard && guard > nowTs && localById.has(v.id)) {
+          mergedMap.set(v.id, localById.get(v.id));
+          return;
+        }
+        mergedMap.set(v.id, v);
+      });
       unsyncedLocal.forEach(v => { if (!mergedMap.has(v.id)) mergedMap.set(v.id, v); });
       otherUsersLocal.forEach(v => { if (!mergedMap.has(v.id)) mergedMap.set(v.id, v); });
       allVisits = Array.from(mergedMap.values());
@@ -6494,16 +6500,22 @@ function jsonOut(obj) {
       };
 
       allVisits[idx] = updated;
+      markLocalWrite(updated.id);
       saveVisits();
       document.getElementById('editVisitModal').classList.add('hidden');
       renderStatsAndRecords();
+      showToast('تم تعديل الحركة بنجاح', 'success');
 
       if (getSheetUrl()) {
-        await callSheetApi({ action: 'save_visit', visit: updated }).then(r => {
-          if (r && r.ok) { allVisits[idx].synced = true; saveVisits(); renderStatsAndRecords(); }
-        }).catch(() => {});
+        const saveBtn = document.getElementById('modalEditSaveBtn');
+        if (saveBtn) saveBtn.disabled = true;
+        callSheetApi({ action: 'save_visit', visit: updated }).then(r => {
+          const item = allVisits.find(v => v.id === updated.id);
+          if (r && r.ok && item) { item.synced = true; saveVisits(); }
+        }).catch(() => {}).finally(() => {
+          if (saveBtn) saveBtn.disabled = false;
+        });
       }
-      showToast('تم تعديل الحركة بنجاح', 'success');
     });
 
     function confirmDeleteVisit(v) {
@@ -6511,14 +6523,15 @@ function jsonOut(obj) {
       openConfirmModal(
         'حذف الحركة',
         `هل تريد حذف حركة "${v.darName}" بتاريخ ${v.date}؟`,
-        async () => {
+        () => {
           allVisits = allVisits.filter(item => item.id !== v.id);
+          markLocalDelete(v.id);
           saveVisits();
           renderStatsAndRecords();
-          if (getSheetUrl()) {
-            await callSheetApi({ action: 'delete_visit', visitId: v.id }).catch(() => {});
-          }
           showToast('تم حذف الحركة بنجاح', 'success');
+          if (getSheetUrl()) {
+            callSheetApi({ action: 'delete_visit', visitId: v.id }).catch(() => {});
+          }
         }
       );
     }
