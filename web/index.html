@@ -1689,6 +1689,10 @@
 
   <!-- Application Logic JavaScript -->
   <script>
+    // ====== إعداد الاتصال بالسيرفر (مكان واحد للتغيير) ======
+    var SUPABASE_MODE = true;                       // false = الرجوع لشيت جوجل القديم
+    var SUPABASE_URL = 'https://izbmruaxulnfjexastxw.supabase.co';
+    var SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Iml6Ym1ydWF4dWxuZmpleGFzdHh3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg4MTQ2NTYsImV4cCI6MjExNDM5MDY1Nn0.CZmcb5kRnZvIqdqG0iztrDzxKmes2H50vjhKigyZELk';
     // =========================================================================
     // STORAGE KEYS & CONSTANTS
     // =========================================================================
@@ -4411,6 +4415,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = Activation
     }
 
     function getSheetUrl() {
+      if (SUPABASE_MODE) return SUPABASE_URL;
       const saved = (localStorage.getItem(KEY_SHEET_URL) || '').trim();
       const verified = (localStorage.getItem(KEY_SHEET_URL_VERIFIED) || '').trim();
       const builtIn = getBuiltInSheetUrl();
@@ -4603,12 +4608,6 @@ if (typeof module !== "undefined" && module.exports) module.exports = Activation
     }
 
     async function callSheetApi(payload, overrideUrl = null) {
-      const url = (overrideUrl || getSheetUrl()).trim();
-      if (!url) return { ok: false, skipped: true, error: 'لم يتم ربط رابط شيت جوجل بعد' };
-      if (!url.startsWith('https://script.google.com/')) {
-        throw new Error('رابط شيت جوجل يجب أن يبدأ بـ https://script.google.com/');
-      }
-
       const bodyPayload = { ...payload };
       if (bodyPayload && bodyPayload.tester && typeof bodyPayload.tester === 'object') {
         bodyPayload.tester = accountForServer(bodyPayload.tester);
@@ -4622,6 +4621,45 @@ if (typeof module !== "undefined" && module.exports) module.exports = Activation
           : { username: currentSession.username, passwordHash: currentSession.passwordHash || '' };
       }
 
+      if (SUPABASE_MODE) {
+        const action = String(bodyPayload.action || '').trim();
+        if (!action) return { ok: false, error: 'طلب غير معروف' };
+        const sctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+        const stimer = sctrl ? setTimeout(() => { try { sctrl.abort(); } catch (e) {} }, 25000) : null;
+        let sresp, stext;
+        try {
+          sresp = await fetch(SUPABASE_URL + '/rest/v1/rpc/' + encodeURIComponent(action), {
+            method: 'POST',
+            headers: {
+              'apikey': SUPABASE_ANON_KEY,
+              'Authorization': 'Bearer ' + SUPABASE_ANON_KEY,
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ p_body: bodyPayload }),
+            signal: sctrl ? sctrl.signal : undefined
+          });
+          stext = await sresp.text();
+        } finally {
+          if (stimer) clearTimeout(stimer);
+        }
+        let sdata;
+        try {
+          sdata = JSON.parse(stext);
+        } catch (e) {
+          throw new Error('استجابة غير متوقعة من السيرفر (أول 120 حرف: ' + String(stext || '').slice(0, 120).replace(/\s+/g, ' ') + ')');
+        }
+        if (sdata && sdata.code && sdata.message) {
+          throw new Error('خطأ من السيرفر: ' + sdata.message);
+        }
+        if (sdata && (sdata.branding || sdata.license)) applyCloudBrandingAndLicense(sdata);
+        return sdata;
+      }
+
+      const url = (overrideUrl || getSheetUrl()).trim();
+      if (!url) return { ok: false, skipped: true, error: 'لم يتم ربط رابط شيت جوجل بعد' };
+      if (!url.startsWith('https://script.google.com/')) {
+        throw new Error('رابط شيت جوجل يجب أن يبدأ بـ https://script.google.com/');
+      }
       const bodyText = JSON.stringify(bodyPayload);
       let text = '';
       let bridgeErr = '';
@@ -4822,7 +4860,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = Activation
         installBox.classList.toggle('hidden', inApp);
       }
       const savedUrl = getSheetUrl();
-      if (savedUrl) {
+      if (savedUrl && !SUPABASE_MODE) {
         document.getElementById('loginSheetUrl').value = savedUrl;
       }
       document.getElementById('loginSheetUrlWrap').classList.add('hidden');
@@ -4831,6 +4869,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = Activation
     }
 
     document.getElementById('toggleSheetUrlBtn').addEventListener('click', () => {
+      if (SUPABASE_MODE) return;
       const wrap = document.getElementById('loginSheetUrlWrap');
       wrap.classList.toggle('hidden');
       if (!wrap.classList.contains('hidden')) {
@@ -4921,7 +4960,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = Activation
         return;
       }
 
-      if (sheetUrlInput && !sheetUrlInput.startsWith('https://script.google.com/')) {
+      if (!SUPABASE_MODE && sheetUrlInput && !sheetUrlInput.startsWith('https://script.google.com/')) {
         showLoginError('رابط الربط غير صحيح', 'رابط شيت الإدارة يجب أن يبدأ بـ https://script.google.com/');
         return;
       }
